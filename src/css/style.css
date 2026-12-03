@@ -201,3 +201,21 @@ address { font-style: normal; margin-bottom: 1em; }
   .js .nav-panel .nav a { display: flex; width: 100%; padding: 12px 14px; border-bottom: 0; border-radius: 6px; }
   .js .nav-panel .nav a[aria-current="page"] { background: var(--tint); }
 }
+
+/* phones: two-up grids so pages are not endless single columns */
+@media (max-width: 599px) {
+  .svc-grid, .gallery, .section-tint .gallery { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .svc-grid h3 { margin: 10px 12px 4px; font-size: 1rem; }
+  .svc-grid p { margin: 0 12px 12px; font-size: .9rem; }
+  .gallery-cap { padding: 8px 10px; font-size: .88rem; }
+  .section { padding: 40px 0; }
+}
+.hours th { white-space: nowrap; }
+.site-footer .hours { max-width: none; }
+@media (min-width: 800px) { .footer-grid { grid-template-columns: 1.1fr 1fr 1fr 1.25fr; } }
+
+@media (min-width: 800px) {
+  .gallery-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; align-items: start; }
+  .gallery-groups .gallery { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 799px) { .service-media img { aspect-ratio: 4 / 3; max-height: 300px; } }
