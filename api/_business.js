@@ -3,7 +3,7 @@ export default {
   "tradingName": "W. Robinson & Son",
   "phone": "07772 719624",
   "responseTime": null,
-  "hoursText": "Monday to Friday: 08:30 to 16:30; Saturday and Sunday: closed",
+  "hoursText": "Monday to Friday: 8:30am to 4:30pm; Saturday and Sunday: closed",
   "addressLine": "243 Plungington Road, Fulwood, Preston, PR2 3PQ",
   "needs": [
     "Re-upholster a chair",

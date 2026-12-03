@@ -57,10 +57,15 @@ const headerPhone = phones.length ? phoneLink(phones[0], 'call') : tbc('Phone nu
 const phoneBlock = phones.length ? phones.map((n) => phoneLink(n)).join('<br>') : tbc('Phone to confirm');
 const emailHtml = cfg.email ? `<a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a>` : tbc('Email address to confirm');
 
+const to12 = (t) => {
+  const [hh, mm] = String(t).split(':').map(Number);
+  const h12 = hh % 12 || 12;
+  return `${h12}${mm ? ':' + String(mm).padStart(2, '0') : ''}${hh < 12 ? 'am' : 'pm'}`;
+};
 const hoursTable = `<table class="hours"><caption class="visually-hidden">Opening Hours</caption><tbody>${cfg.hours
-  .map((h) => `<tr><th scope="row">${esc(h.days)}</th><td>${h.closed ? 'Closed' : `${h.open} to ${h.close}`}</td></tr>`)
+  .map((h) => `<tr><th scope="row">${esc(h.days)}</th><td>${h.closed ? 'Closed' : `${to12(h.open)} to ${to12(h.close)}`}</td></tr>`)
   .join('')}</tbody></table>${cfg.confirmed.hours || production ? '' : `<p>${tbc('Hours to confirm')}</p>`}`;
-const hoursText = cfg.hours.map((h) => `${h.days}: ${h.closed ? 'closed' : `${h.open} to ${h.close}`}`).join('; ');
+const hoursText = cfg.hours.map((h) => `${h.days}: ${h.closed ? 'closed' : `${to12(h.open)} to ${to12(h.close)}`}`).join('; ');
 
 const services = [
   { id: 'suites', title: 'Made-to-Measure Suites', text: 'New sofas and chairs made to fit your room and your taste.', photo: 'grey-floral-armchair', alt: 'Grey armchair with a floral back and seat and a diamond-pattern cushion' },
@@ -116,15 +121,16 @@ const galleryHtml = ['Chairs', 'Antiques', 'Leather Suites', 'Showroom', 'In the
 
 const trust = [
   claim('freeEstimates'),
-  claim('established'),
-  cfg.hours[0] && !cfg.hours[0].closed ? `Open ${cfg.hours[0].days}, ${cfg.hours[0].open} to ${cfg.hours[0].close}` : ''
+  cfg.hours[0] && !cfg.hours[0].closed
+    ? `<b>Open</b><span>${esc(cfg.hours[0].days)}</span></li><li><b>Hours</b><span>${to12(cfg.hours[0].open)} to ${to12(cfg.hours[0].close)}</span>`
+    : ''
 ]
   .filter(Boolean)
   .map((t) => `<li>${t}</li>`)
   .join('');
 
 const h0 = cfg.hours[0];
-const hoursShortPlain = h0 && !h0.closed ? `${h0.days.replace('Monday to Friday', 'Mon–Fri')}, ${h0.open}–${h0.close}` : '';
+const hoursShortPlain = h0 && !h0.closed ? `${h0.days.replace('Monday to Friday', 'Mon–Fri')}, ${to12(h0.open)}–${to12(h0.close)}` : '';
 const hoursShort = production || cfg.confirmed.hours ? esc(hoursShortPlain) : tbc(hoursShortPlain);
 const needsOptions = cfg.needs.map((n) => `<option>${esc(n)}</option>`).join('');
 const retention = cfg.retention ? esc(cfg.retention) : tbc('retention period to confirm');

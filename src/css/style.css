@@ -350,3 +350,14 @@ address { font-style: normal; margin-bottom: 1em; }
 }
 
 @media (min-width: 800px) { .hero-craft .btn { white-space: normal; } }
+
+/* Band under the hero: two tidy rows, a small gold label and the detail beside it. */
+.trust ul { flex-direction: column; align-items: center; gap: 8px; padding: 18px 0; }
+.trust li { display: grid; grid-template-columns: 4.6rem auto; gap: 10px; align-items: baseline; width: min(100%, 17rem); font-weight: 500; font-size: 1.02rem; }
+.trust li b { color: var(--gold); text-transform: uppercase; letter-spacing: .16em; font-size: .78rem; font-weight: 700; }
+@media (min-width: 800px) { .trust ul { flex-direction: row; justify-content: center; gap: 12px 56px; } .trust li { width: auto; } }
+
+/* Contact page: let the hours table fit narrow phones (day names may wrap, times stay together). */
+.contact-grid > * { min-width: 0; }
+.details .hours th { white-space: normal; padding-right: 12px; }
+.details .hours td { white-space: nowrap; }
