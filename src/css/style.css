@@ -415,6 +415,7 @@ address { font-style: normal; margin-bottom: 1em; }
 .work-nav[hidden] { display: none; }
 .work-prev, .work-next { width: 56px; height: 56px; border-radius: 50%; border: 0; background: var(--burgundy); color: #fff; font-size: 2rem; line-height: 1; cursor: pointer; flex: 0 0 auto; }
 .work-prev:disabled, .work-next:disabled { opacity: .3; cursor: default; }
-.work-dots { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; }
-.work-dot { width: 12px; height: 12px; border-radius: 6px; border: 0; padding: 0; background: #c9bdb6; cursor: pointer; transition: width .2s; }
-.work-dot[aria-current="true"] { width: 30px; background: var(--burgundy); }
+.work-dots { display: flex; justify-content: center; flex-wrap: wrap; gap: 0; }
+.work-dot { position: relative; width: 24px; height: 24px; border: 0; padding: 0; background: none; cursor: pointer; }
+.work-dot::before { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 12px; height: 12px; border-radius: 6px; background: #c9bdb6; transition: width .2s; }
+.work-dot[aria-current="true"]::before { width: 30px; background: var(--burgundy); }
