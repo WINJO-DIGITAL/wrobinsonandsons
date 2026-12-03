@@ -249,3 +249,6 @@ address { font-style: normal; margin-bottom: 1em; }
   html.js .nav-panel .menu-actions { display: grid; gap: 10px; margin-top: 14px; }
   html.js .nav-panel .menu-actions .btn { width: 100%; }
 }
+
+/* hero background matched to the van photo's own backdrop, so the two read as one burgundy */
+.hero { background: radial-gradient(90% 110% at 72% 60%, #640010 0%, #5a0109 60%, #530008 100%); }
