@@ -302,9 +302,14 @@ address { font-style: normal; margin-bottom: 1em; }
 /* Home "What we do": a large swipe row. Plain scroll-snap, no script, so it works on every phone. */
 .svc-grid.svc-track { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scroll-padding-inline: 0; padding: 4px 2px 18px; margin: 0 -2px; grid-template-columns: none; }
 .svc-grid.svc-track > li { flex: 0 0 80vw; max-width: 380px; scroll-snap-align: start; }
-.svc-grid.svc-track a { height: 100%; border-width: 1px; border-top-width: 6px; border-radius: 12px; }
-.svc-grid.svc-track img { aspect-ratio: 4 / 3; }
-.svc-grid.svc-track h3 { font-size: 1.45rem; line-height: 1.25; margin: 16px 18px 20px; }
+/* Square full-photo cards: title sits on a burgundy fade at the bottom */
+.svc-grid.svc-track a { position: relative; display: block; aspect-ratio: 1 / 1; height: auto; border: 0; border-radius: 12px; overflow: hidden; background: var(--band); }
+.svc-grid.svc-track a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(82 8 23 / 0) 40%, rgb(82 8 23 / .96) 100%); }
+.svc-grid.svc-track img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+.svc-grid.svc-track h3 { position: absolute; left: 18px; right: 18px; bottom: 18px; z-index: 1; margin: 0; color: #fff; font-family: var(--serif); font-size: 1.5rem; line-height: 1.2; }
+.svc-grid.svc-track h3::before { content: ""; display: block; width: 44px; height: 3px; background: var(--gold); margin-bottom: 12px; }
+.svc-grid.svc-track a:hover { box-shadow: 0 10px 24px rgb(80 8 23 / .25); }
+.svc-grid.svc-track a:hover h3 { color: #fff; }
 .svc-grid.svc-track:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
 .swipe-hint { margin: 4px 0 0; font-size: 1.05rem; color: var(--ink-soft); }
 @media (min-width: 800px) { .svc-grid.svc-track > li { flex-basis: 380px; } .swipe-hint { display: none; } }
