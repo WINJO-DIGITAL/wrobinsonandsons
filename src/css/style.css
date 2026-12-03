@@ -376,3 +376,5 @@ address { font-style: normal; margin-bottom: 1em; }
 .delivery .btn-quiet { color: #fff; border-color: #fff; }
 .delivery .btn-quiet:hover { background: #fff; color: #730111; }
 .delivery-photo img { border-radius: 0; box-shadow: none; }
+.delivery-lead { font-size: 1.25rem; margin: 0 0 .6em; color: #fff; opacity: .92; }
+.delivery-copy .actions { margin-top: 1.4em; }

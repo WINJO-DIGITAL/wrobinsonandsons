@@ -209,6 +209,7 @@ const deliveryBlock = `<section class="section delivery" aria-labelledby="delive
   <div class="wrap delivery-grid">
     <div class="delivery-copy">
       <h2 id="delivery-h">Delivery</h2>
+      <p class="delivery-lead">Call us to arrange a delivery.</p>
       <p class="big-phone">${phoneHtml}</p>
       ${claim('deliveryArea') ? `<p class="delivery-area">${claim('deliveryArea')}</p>` : ''}
       <p class="actions"><a class="btn btn-quiet" href="/contact/">Contact Us</a></p>
