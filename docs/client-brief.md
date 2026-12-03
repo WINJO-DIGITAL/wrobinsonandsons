@@ -20,6 +20,7 @@
 | VAN | Photo of the business van, `docs/assets/source-photos/IMG_3044.webp` (200 × 150 pixels) | 3 Dec 2026 |
 | PHOTO | The seven other supplied photos in `docs/assets/source-photos/` (800 × 800 pixels) | 3 Dec 2026 |
 | YELL-M | Screenshot of the Yell listing on a phone (business overview, services, photos), supplied by the client | 3 Dec 2026 |
+| GBP-S | Screenshot of the Google Maps listing for "W Robinson & Son" (Services tab, category "Upholstery Shop"), supplied by the client | 3 Dec 2026 |
 
 Companies House, Google Maps and the owner have **not** been checked yet. That is step one of the verification plan (section 8).
 
@@ -51,6 +52,9 @@ Companies House, Google Maps and the owner have **not** been checked yet. That i
 | F-20 | No customer reviews on Yell (0 ratings) | YELL-P; YELL-S | Confirmed as at 3 Dec 2026 | n/a |
 | F-21 | An existing website may exist. Yell search shows a "Website" button for this business; the profile page shows none. | YELL-S | Unconfirmed | [ ] |
 | F-22 | The Yell listing appears unclaimed (it shows "Claim business" and "Suggest an edit") | YELL-P | Unconfirmed | [ ] |
+| F-29 | A Google Business Profile exists for the business, under the name "W Robinson & Son" | GBP-S | Confirmed to exist. Who manages it, and its reviews and hours, are not known. | [ ] |
+| F-30 | Google category: "Upholstery Shop" | GBP-S | Unconfirmed | [ ] |
+| F-31 | Google services listed: Antique Restoration; Cushion Interiors; Dining Chairs; Foam Cushion; Foam Cushion Interiors; "Piece Suites" | GBP-S | Unconfirmed. "Piece Suites" is probably "Three Piece Suites" (Yell's wording) with the first word cut off. Confirm. Google and Yell list different sets: Google has no repairs, re-springing or made-to-measure line. | [ ] |
 | F-23 | A display showroom of made-up suites exists | PHOTO IMG_3038 shows a furnished display of sofas and chairs. Whether customers can walk in is not stated. | Unconfirmed | [ ] |
 | F-24 | The workshop strips a chair to the frame and rebuilds it using hand tools and a staple gun | PHOTO IMG_3039 | Unconfirmed. Photo only, no caption or date. | [ ] |
 | F-25 | Delivery area | None (Yell says only "deliveries") | Not found | [ ] |
@@ -450,7 +454,7 @@ Do not launch until: all fact sheet lines used on the site are signed off; the f
 8. **Payment methods** (F-19).
 9. **Insurance, guarantees and trade memberships**, if any (F-27).
 10. **Names and permission** for any customer comments to be quoted.
-11. **Access** to the Yell listing, and to any existing website or Google Business Profile (F-21, F-22).
+11. **Access** to the Yell listing and the Google Business Profile (F-21, F-22, F-29).
 
 ---
 
@@ -463,7 +467,7 @@ Do not launch until: all fact sheet lines used on the site are signed off; the f
 5. What email address should enquiries go to, and how quickly will someone reply?
 6. Are the hours Monday to Friday 08:30–16:30, closed weekends, right? Is there Saturday opening by appointment?
 7. Can people walk into the showroom, or is it by appointment?
-8. Do you already have a website, Facebook page or Google Business Profile? Who controls the Yell listing?
+8. A Google Business Profile for the business already exists (F-29). Who manages it and the Yell listing? Do you want to claim both, and do you have a website or Facebook page?
 9. Which of the services on the Yell listing do you actually offer: made-to-measure suites, repairs and re-springing, foam cushion interiors, antique restoration, headboards, pelmets, soft furnishing repair, Parker Knoll chairs?
 10. Do you do leather work? (Two leather suites appear in the photos.)
 11. What are your "from" prices for a dining chair, an armchair, a two-seater and a three-seater, or would you prefer not to show prices?
@@ -473,6 +477,6 @@ Do not launch until: all fact sheet lines used on the site are signed off; the f
 15. Do you have public liability insurance, a guarantee, or a trade membership you want to state?
 16. Do you own the supplied photos, when were they taken, and can we use them publicly? Do you have originals and before-and-after shots?
 17. Is there an original logo or sign-writer's artwork? If not, are you happy for us to redraw the van lettering as a clean logo for your approval?
-18. Do you have any past customers who would leave a review once a Google Business Profile exists?
+18. The Google Business Profile exists, so do you have past customers who would leave a review there? Our Yell view shows no reviews, and the Google reviews are not known yet.
 19. How long should we keep enquiry details before deleting them?
 20. Who else should receive a copy of every enquiry, so none is missed?
