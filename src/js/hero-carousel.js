@@ -10,7 +10,7 @@
   var slides = Array.prototype.slice.call(root.querySelectorAll('.hc-slide'));
   var dots = Array.prototype.slice.call(root.querySelectorAll('.hc-dot'));
   var toggle = root.querySelector('.hc-toggle');
-  var DELAY = 6000; // ms on each photo
+  var DELAY = 2500; // ms on each photo
   var index = 0;
   var timer = null;
   var playing = !window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
