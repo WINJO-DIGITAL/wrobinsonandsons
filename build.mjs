@@ -57,21 +57,21 @@ const headerPhone = phones.length ? phoneLink(phones[0], 'call') : tbc('Phone nu
 const phoneBlock = phones.length ? phones.map((n) => phoneLink(n)).join('<br>') : tbc('Phone to confirm');
 const emailHtml = cfg.email ? `<a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a>` : tbc('Email address to confirm');
 
-const hoursTable = `<table class="hours"><caption class="visually-hidden">Opening hours</caption><tbody>${cfg.hours
+const hoursTable = `<table class="hours"><caption class="visually-hidden">Opening Hours</caption><tbody>${cfg.hours
   .map((h) => `<tr><th scope="row">${esc(h.days)}</th><td>${h.closed ? 'Closed' : `${h.open} to ${h.close}`}</td></tr>`)
   .join('')}</tbody></table>${cfg.confirmed.hours || production ? '' : `<p>${tbc('Hours to confirm')}</p>`}`;
 const hoursText = cfg.hours.map((h) => `${h.days}: ${h.closed ? 'closed' : `${h.open} to ${h.close}`}`).join('; ');
 
 const services = [
-  { id: 'suites', title: 'Made-to-measure suites', text: 'New sofas and chairs made to fit your room and your taste.', photo: 'grey-floral-armchair', alt: 'Grey armchair with a floral back and seat and a diamond-pattern cushion' },
-  { id: 'repairs', title: 'Repairs and re-springing', text: 'Sagging seats, broken springs and worn frames put right, so a good piece of furniture lasts longer.', photo: 'chair-stripped-to-frame', alt: 'Wooden-framed armchair stripped back to the frame, with upholstery tools on the floor' },
-  { id: 'foam', title: 'New foam cushion interiors', text: 'Replacement foam for cushions that have lost their shape.', photo: 'leather-three-seater', alt: 'Brown leather three-seater sofa' },
-  { id: 'antiques', title: 'Antique restoration', text: 'Careful re-covering and repair of older and antique chairs and furniture.', photo: 'antique-chair-striped-seat', alt: 'Dark wooden antique chair with a carved back and a striped green, red and gold seat' },
-  { id: 'chairs', title: 'Chairs, stools and headboards', text: 'Single chairs, fireside chairs, dining chairs, stools and headboards, re-covered to look like new.', photo: 'red-velvet-armchair', alt: 'Armchair in red velvet with a red and cream floral back and seat' },
-  { id: 'furniture', title: 'Furniture, beds and fitted carpets', text: 'Furniture including Bridgecraft, Sealy beds and fitted carpets, from our showroom on Plungington Road.', photo: 'showroom', alt: 'A display of fabric sofas and chairs with table lamps' }
+  { id: 'suites', title: 'Made-to-Measure Suites', text: 'New sofas and chairs made to fit your room and your taste.', photo: 'grey-floral-armchair', alt: 'Grey armchair with a floral back and seat and a diamond-pattern cushion' },
+  { id: 'repairs', title: 'Repairs and Re-Springing', text: 'Sagging seats, broken springs and worn frames put right, so a good piece of furniture lasts longer.', photo: 'chair-stripped-to-frame', alt: 'Wooden-framed armchair stripped back to the frame, with upholstery tools on the floor' },
+  { id: 'foam', title: 'New Foam Cushion Interiors', text: 'Replacement foam for cushions that have lost their shape.', photo: 'leather-three-seater', alt: 'Brown leather three-seater sofa' },
+  { id: 'antiques', title: 'Antique Restoration', text: 'Careful re-covering and repair of older and antique chairs and furniture.', photo: 'antique-chair-striped-seat', alt: 'Dark wooden antique chair with a carved back and a striped green, red and gold seat' },
+  { id: 'chairs', title: 'Chairs, Stools and Headboards', text: 'Single chairs, fireside chairs, dining chairs, stools and headboards, re-covered to look like new.', photo: 'red-velvet-armchair', alt: 'Armchair in red velvet with a red and cream floral back and seat' },
+  { id: 'furniture', title: 'Furniture, Beds and Fitted Carpets', text: 'Furniture including Bridgecraft, Sealy beds and fitted carpets, from our showroom on Plungington Road.', photo: 'showroom', alt: 'A display of fabric sofas and chairs with table lamps' }
 ];
 const arrow = '<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>';
-const servicesHome = `<ul class="svc-grid svc-track" tabindex="0" aria-label="What we do, swipe sideways to see more">${services
+const servicesHome = `<ul class="svc-grid svc-track" tabindex="0" aria-label="What We Do, swipe sideways to see more">${services
   .map(
     (s) => `<li><a href="/services/#${s.id}">
   <img src="/img/${s.photo}.webp" srcset="/img/${s.photo}-480.webp 480w, /img/${s.photo}.webp 800w" sizes="(min-width: 800px) 380px, 80vw" alt="${esc(s.alt)}" width="800" height="800" loading="lazy">
@@ -85,7 +85,7 @@ const servicesFull = services
     const extra = s.id === 'chairs' && parker ? `<p class="extra">${parker}</p>` : '';
     return `<article class="service" id="${s.id}">
   <div class="service-media"><img src="/img/${s.photo}.webp" srcset="/img/${s.photo}-480.webp 480w, /img/${s.photo}.webp 800w" sizes="(min-width: 800px) 33vw, 50vw" alt="${esc(s.alt)}" width="800" height="800" loading="lazy"></div>
-  <div class="service-copy"><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p>${extra}<p><a class="btn btn-quiet" href="/contact/">Contact us about this ${arrow}</a></p></div>
+  <div class="service-copy"><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p>${extra}<p><a class="btn btn-quiet" href="/contact/">Contact Us About This ${arrow}</a></p></div>
 </article>`;
   })
   .join('\n');
@@ -94,14 +94,14 @@ const gallery = [
   { g: 'Chairs', f: 'red-velvet-armchair', alt: 'Armchair in red velvet with a red and cream floral back and seat', cap: 'Armchair in red velvet with a floral back' },
   { g: 'Chairs', f: 'grey-floral-armchair', alt: 'Grey armchair with a floral back and seat and a diamond-pattern cushion', cap: 'Grey armchair with a floral back and seat' },
   { g: 'Antiques', f: 'antique-chair-striped-seat', alt: 'Dark wooden antique chair with a carved back and a striped green, red and gold seat', cap: 'Antique chair with a striped silk-effect seat and brass studs' },
-  { g: 'Leather suites', f: 'leather-three-seater', alt: 'Brown leather three-seater sofa', cap: 'Brown leather three-seater sofa' },
-  { g: 'Leather suites', f: 'leather-armchair', alt: 'Brown leather armchair', cap: 'Brown leather armchair' },
+  { g: 'Leather Suites', f: 'leather-three-seater', alt: 'Brown leather three-seater sofa', cap: 'Brown leather three-seater sofa' },
+  { g: 'Leather Suites', f: 'leather-armchair', alt: 'Brown leather armchair', cap: 'Brown leather armchair' },
   { g: 'Showroom', f: 'showroom', alt: 'A display of fabric sofas and chairs with table lamps', cap: 'Our showroom on Plungington Road' },
-  { g: 'In the workshop', f: 'chair-stripped-to-frame', alt: 'Wooden-framed armchair stripped back to the frame, with a staple gun, hammer and scissors on the floor', cap: 'A chair stripped back to the frame, ready to be rebuilt' }
+  { g: 'In the Workshop', f: 'chair-stripped-to-frame', alt: 'Wooden-framed armchair stripped back to the frame, with a staple gun, hammer and scissors on the floor', cap: 'A chair stripped back to the frame, ready to be rebuilt' }
 ];
 const altFor = (i) => (i.alt.trim().toLowerCase() === i.cap.trim().toLowerCase() ? '' : esc(i.alt));
 const slug = (g) => g.replace(/\W+/g, '-').toLowerCase();
-const galleryHtml = ['Chairs', 'Antiques', 'Leather suites', 'Showroom', 'In the workshop']
+const galleryHtml = ['Chairs', 'Antiques', 'Leather Suites', 'Showroom', 'In the Workshop']
   .map(
     (g) => `<section class="gallery-group" aria-labelledby="g-${slug(g)}">
 <h2 id="g-${slug(g)}">${g}</h2>
@@ -169,21 +169,21 @@ const reviewCard = (r) => `<figure class="review">
 </figure>`;
 const reviewsHome = `<section class="section reviews-section" aria-labelledby="rev-h">
   <div class="wrap">
-    <h2 id="rev-h">What our customers say</h2>
+    <h2 id="rev-h">What Our Customers Say</h2>
     <div class="review-grid">${reviewItems.slice(0, 3).map(reviewCard).join('')}</div>
-    <p class="more-link"><a href="/about/#reviews">Read all our reviews</a></p>
+    <p class="more-link"><a href="/about/#reviews">Read All Our Reviews</a></p>
   </div>
 </section>`;
 const reviewsFull = `<section class="section reviews-section" id="reviews" aria-labelledby="rev-f">
   <div class="wrap">
-    <h2 id="rev-f">What our customers say</h2>
+    <h2 id="rev-f">What Our Customers Say</h2>
     <div class="review-grid">${reviewItems.map(reviewCard).join('')}</div>
   </div>
 </section>`;
 
 const howItWorks = `<section class="section how" aria-labelledby="how-h">
   <div class="wrap">
-    <h2 id="how-h">How it works</h2>
+    <h2 id="how-h">How It Works</h2>
     <ul class="how-list">
       <li>Ring us or come in</li>
       <li>Tell us what you need</li>
@@ -194,11 +194,11 @@ const howItWorks = `<section class="section how" aria-labelledby="how-h">
 const visitBlock = `<section class="section visit">
   <div class="wrap visit-grid">
     <div class="visit-details">
-      <h2>Visit or call us</h2>
+      <h2>Visit or Call Us</h2>
       <p class="big-phone">${phoneHtml}</p>
       <address>${esc(a.line1)}<br>${esc(a.area)}, ${esc(a.town)}<br>${esc(a.postcode)}</address>
       ${hoursTable}
-      <p class="actions"><a class="btn" href="${esc(mapsUrl)}">Get directions</a></p>
+      <p class="actions"><a class="btn" href="${esc(mapsUrl)}">Get Directions</a></p>
     </div>
     <div class="visit-map">${mapFrame}</div>
   </div>
@@ -261,10 +261,10 @@ function parsePage(file) {
 
 const navItems = [
   ['/', 'Home'],
-  ['/services/', 'What we do'],
-  ['/our-work/', 'Our work'],
-  ['/about/', 'About us'],
-  ['/contact/', 'Contact us']
+  ['/services/', 'What We Do'],
+  ['/our-work/', 'Our Work'],
+  ['/about/', 'About Us'],
+  ['/contact/', 'Contact Us']
 ];
 const layout = read(join(src, 'layout.html'));
 
