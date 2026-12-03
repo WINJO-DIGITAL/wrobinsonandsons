@@ -44,7 +44,7 @@
   "claims": {
     "freeEstimates": {
       "text": "Free estimates and deliveries",
-      "confirmed": true
+      "confirmed": false
     },
     "established": {
       "text": "Established",

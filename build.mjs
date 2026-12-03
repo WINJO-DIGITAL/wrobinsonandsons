@@ -118,7 +118,7 @@ const galleryHtml = ['Chairs', 'Antiques', 'Leather Suites', 'Showroom', 'In the
   )
   .join('\n');
 
-const trust = [claim('freeEstimates'), claim('established')]
+const trust = [claim('established')]
   .filter(Boolean)
   .map((t) => `<li>${t}</li>`)
   .join('');
