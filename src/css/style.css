@@ -270,14 +270,23 @@ address { font-style: normal; margin-bottom: 1em; }
 /* mobile menu, option B: white panel under the header, big rows, call and contact at the foot */
 .menu-actions { display: none; }
 @media (max-width: 799px) {
-  html.js .nav-panel { position: absolute; top: 100%; left: 0; right: 0; width: auto; border: 0; border-radius: 0 0 14px 14px; border-top: 1px solid var(--line); box-shadow: 0 18px 30px rgb(60 6 16 / .25); background: var(--white); padding: 6px 16px 16px; z-index: 70; }
+  /* Phone menu: full-screen burgundy overlay with large serif links (chosen design B) */
+  html.js .nav-panel { position: fixed; inset: 0; width: auto; margin: 0; border: 0; border-radius: 0; box-shadow: none; background: var(--burgundy); padding: 0 24px 24px; z-index: 80; overflow-y: auto; }
+  html.js .menu-top { display: flex; justify-content: space-between; align-items: center; height: 72px; margin: 0 -24px 8px; padding: 0 24px; border-bottom: 1px solid rgb(255 255 255 / .2); }
+  html.js .menu-top-label { font: 700 11px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+  html.js .menu-close { min-height: 44px; min-width: 44px; background: none; border: 0; color: #fff; font: 700 15px var(--sans); cursor: pointer; }
+  html.js .menu-close:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
   html.js .nav-panel[hidden] { display: none; }
   html.js .nav-panel .nav { flex-direction: column; gap: 0; }
-  html.js .nav-panel .nav a { display: flex; justify-content: space-between; align-items: center; width: auto; font-size: 1.15rem; padding: 16px 4px; border: 0; border-bottom: 1px solid #eee3dc; border-radius: 0; background: none; min-height: 0; }
+  html.js .nav-panel .nav a { display: flex; justify-content: space-between; align-items: center; width: auto; font-family: var(--serif); font-weight: 600; font-size: 1.75rem; color: #fff; padding: 14px 0; border: 0; border-bottom: 1px solid rgb(255 255 255 / .18); border-radius: 0; background: none; min-height: 62px; }
+  html.js .nav-panel .nav a:hover { color: #fff; }
   html.js .nav-panel .nav a::after { content: "\203A"; font-size: 1.5rem; color: var(--gold); line-height: 1; }
-  html.js .nav-panel .nav a[aria-current="page"] { background: none; color: var(--burgundy); font-weight: 800; }
+  html.js .nav-panel .nav a[aria-current="page"] { background: none; color: var(--gold); }
   html.js .nav-panel .nav li:last-child a { border-bottom: 0; }
-  html.js .nav-panel .menu-actions { display: grid; gap: 10px; margin-top: 14px; }
+  html.js .nav-panel .menu-actions { display: grid; gap: 12px; margin-top: 26px; }
+  html.js .nav-panel .menu-actions .btn:first-child { background: var(--gold); border-color: var(--gold); color: #3d0510; }
+  html.js .nav-panel .menu-actions .btn-quiet { color: #fff; border-color: #fff; }
+  html.js .nav-panel .menu-actions .btn-quiet:hover { background: #fff; color: var(--burgundy); }
   html.js .nav-panel .menu-actions .btn { width: 100%; }
 }
 
@@ -322,6 +331,8 @@ address { font-style: normal; margin-bottom: 1em; }
 
 /* Menu starts closed on phones as soon as the page paints (js-flag.js runs first), so nothing jumps when the menu script loads. */
 @media (max-width: 799px) { html.js .nav-panel:not(.open) { display: none; } }
+.menu-top { display: none; }
+@media (max-width: 799px) { html.js .menu-top { display: flex; } }
 
 .how { background: var(--tint); }
 .how-timeline { list-style: none; margin: 1.4em 0 0; padding: 0; max-width: 40em; }
