@@ -292,3 +292,12 @@ address { font-style: normal; margin-bottom: 1em; }
 
 /* Menu starts closed on phones as soon as the page paints (js-flag.js runs first), so nothing jumps when the menu script loads. */
 @media (max-width: 799px) { html.js .nav-panel:not(.open) { display: none; } }
+
+.how { background: var(--tint); }
+.steps { list-style: none; counter-reset: step; display: grid; gap: 18px; padding: 0; margin: 1.2em 0 0; }
+.steps li { counter-increment: step; position: relative; padding: 22px 22px 22px 70px; background: var(--white); border: 1px solid var(--line); border-top: 4px solid var(--burgundy); border-radius: var(--radius); }
+.steps li::before { content: counter(step); position: absolute; left: 20px; top: 20px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--burgundy); color: var(--white); font-weight: 800; }
+.steps h3 { margin: 0 0 .3em; color: var(--burgundy); }
+.steps p { margin: 0; }
+@media (min-width: 800px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+.hero-phone .call { display: inline-block; padding: 8px 0 6px; min-height: 44px; }
