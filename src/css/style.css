@@ -145,6 +145,8 @@ p { margin: 0 0 1em; }
 .split { display: grid; gap: 32px; align-items: center; }
 .split img { border-radius: var(--radius); width: 100%; }
 .van { max-width: 480px; }
+/* About page on phones: the van photo runs edge to edge, so its maroon reaches the screen edges */
+@media (max-width: 799px) { .split img.van-band { width: 100vw; max-width: none; margin: 0 calc(50% - 50vw); border-radius: 0; } }
 @media (min-width: 800px) { .split { grid-template-columns: 1fr 1fr; gap: 56px; } }
 .prose { max-width: 46em; }
 .prose h2 { margin-top: 1.6em; font-size: 1.5rem; }
