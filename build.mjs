@@ -65,17 +65,23 @@ const services = [
   { id: 'antiques', title: 'Antique restoration', text: 'Careful re-covering and repair of older and antique chairs and furniture.', photo: 'antique-chair-striped-seat', alt: 'Dark wooden antique chair with a carved back and a striped green, red and gold seat' },
   { id: 'chairs', title: 'Chairs, stools and headboards', text: 'Single chairs, fireside chairs, dining chairs, stools and headboards, re-covered to look like new.', photo: 'red-velvet-armchair', alt: 'Armchair in red velvet with a red and cream floral back and seat' }
 ];
+const arrow = '<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>';
 const servicesHome = services
   .slice(0, 4)
-  .map((s) => `<li class="card"><h3><a href="/services/#${s.id}">${esc(s.title)}</a></h3><p>${esc(s.text)}</p></li>`)
+  .map(
+    (s) => `<li class="svc-card" data-reveal><a href="/services/#${s.id}">
+  <span class="svc-media"><img src="/img/${s.photo}.webp" alt="${esc(s.alt)}" width="800" height="800" loading="lazy"></span>
+  <span class="svc-body"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p><span class="more">Find out more ${arrow}</span></span>
+</a></li>`
+  )
   .join('');
 const parker = claim('parkerKnoll');
 const servicesFull = services
-  .map((s) => {
+  .map((s, i) => {
     const extra = s.id === 'chairs' && parker ? `<p class="extra">${parker}</p>` : '';
-    return `<article class="service" id="${s.id}">
-  <img src="/img/${s.photo}.webp" alt="${esc(s.alt)}" width="800" height="800" loading="lazy">
-  <div><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p>${extra}<p><a class="btn btn-quiet" href="/contact/">Ask about this</a></p></div>
+    return `<article class="service" id="${s.id}" data-reveal>
+  <div class="service-media"><img src="/img/${s.photo}.webp" alt="${esc(s.alt)}" width="800" height="800" loading="lazy"></div>
+  <div class="service-copy"><p class="service-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</p><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p>${extra}<p><a class="btn btn-quiet" href="/contact/">Ask about this ${arrow}</a></p></div>
 </article>`;
   })
   .join('\n');
@@ -88,13 +94,16 @@ const gallery = [
   { g: 'Leather suites', f: 'leather-armchair', alt: 'Brown leather armchair', cap: 'Brown leather armchair' },
   { g: 'In the workshop', f: 'chair-stripped-to-frame', alt: 'Wooden-framed armchair stripped back to the frame, with a staple gun, hammer and scissors on the floor', cap: 'A chair stripped back to the frame, ready to be rebuilt' }
 ];
+const slug = (g) => g.replace(/\W+/g, '-').toLowerCase();
 const galleryHtml = ['Chairs', 'Antiques', 'Leather suites', 'In the workshop']
   .map(
-    (g) => `<section class="gallery-group" aria-labelledby="g-${g.replace(/\W+/g, '-').toLowerCase()}">
-<h2 id="g-${g.replace(/\W+/g, '-').toLowerCase()}">${g}</h2>
+    (g) => `<section class="gallery-group" aria-labelledby="g-${slug(g)}">
+<h2 id="g-${slug(g)}">${g}</h2>
 <ul class="gallery">${gallery
       .filter((i) => i.g === g)
-      .map((i) => `<li><figure><img src="/img/${i.f}.webp" alt="${esc(i.alt)}" width="800" height="800" loading="lazy"><figcaption>${esc(i.cap)}</figcaption></figure></li>`)
+      .map(
+        (i) => `<li data-reveal><a class="gallery-link" href="/img/${i.f}.webp" data-caption="${esc(i.cap)}"><img src="/img/${i.f}.webp" alt="${esc(i.alt)}" width="800" height="800" loading="lazy"><span class="gallery-cap">${esc(i.cap)}</span><span class="zoom" aria-hidden="true"><svg class="i"><use href="#i-plus"/></svg></span></a></li>`
+      )
       .join('')}</ul></section>`
   )
   .join('\n');
@@ -108,6 +117,9 @@ const trust = [
   .map((t) => `<li>${t}</li>`)
   .join('');
 
+const h0 = cfg.hours[0];
+const hoursShortPlain = h0 && !h0.closed ? `${h0.days.replace('Monday to Friday', 'Mon–Fri')}, ${h0.open}–${h0.close}` : '';
+const hoursShort = production || cfg.confirmed.hours ? esc(hoursShortPlain) : tbc(hoursShortPlain);
 const needsOptions = cfg.needs.map((n) => `<option>${esc(n)}</option>`).join('');
 const retention = cfg.retention ? esc(cfg.retention) : tbc('retention period to confirm');
 const turnstile = cfg.turnstileSiteKey
@@ -128,6 +140,9 @@ const data = {
   email: emailHtml,
   hoursTable,
   hoursText: esc(hoursText),
+  hoursShort,
+  infoAddress: esc(`${a.line1}, ${a.area}, ${a.town}`),
+  badgeClaim: claim('established'),
   servicesHome,
   servicesFull,
   gallery: galleryHtml,
@@ -170,7 +185,7 @@ const layout = read(join(src, 'layout.html'));
 
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
-for (const dir of ['css', 'js', 'img']) cpSync(join(src, dir), join(dist, dir), { recursive: true });
+for (const dir of ['css', 'js', 'img', 'fonts']) cpSync(join(src, dir), join(dist, dir), { recursive: true });
 cpSync(join(src, 'favicon.svg'), join(dist, 'favicon.svg'));
 
 const sitemap = [];

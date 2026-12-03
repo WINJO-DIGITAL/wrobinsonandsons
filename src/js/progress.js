@@ -8,6 +8,8 @@
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
     bar.style.transform = `scaleX(${p})`;
+    const h = document.querySelector('.site-header');
+    if (h) h.classList.toggle('scrolled', window.scrollY > 40);
   };
   const request = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
   window.addEventListener('scroll', request, { passive: true });

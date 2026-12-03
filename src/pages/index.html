@@ -7,11 +7,11 @@ path: /
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="eyebrow">Upholsterers in Fulwood, Preston</p>
-      <h1>Upholstery and furnishing in Preston</h1>
+      <h1>Furniture that is worth <em>keeping</em>, made good again.</h1>
       <p class="lead">Re-upholstery, repairs, restoration and made-to-measure suites from {{tradingName}}, on Plungington Road.</p>
       <p class="actions">
-        <a class="btn btn-large" href="/contact/">Get a quote</a>
-        <a class="btn btn-quiet" href="/our-work/">See our work</a>
+        <a class="btn btn-large" href="/contact/">Get a quote <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-quiet btn-large" href="/our-work/">See our work</a>
       </p>
       <ul class="facts">
         <li>243 Plungington Road, Fulwood</li>
@@ -19,9 +19,15 @@ path: /
         <li>Antique restoration</li>
       </ul>
     </div>
-    <figure class="hero-figure">
-      <img class="arch" src="/img/red-velvet-armchair.webp" alt="Armchair in red velvet with a red and cream floral back and seat" width="800" height="800" fetchpriority="high">
-    </figure>
+    <div class="hero-art">
+      <span class="stitch" aria-hidden="true"></span>
+      <figure class="hero-figure">
+        <img class="arch" src="/img/red-velvet-armchair.webp" alt="Armchair in red velvet with a red and cream floral back and seat" width="800" height="800" fetchpriority="high">
+      </figure>
+      <figure class="hero-inset">
+        <img src="/img/leather-armchair.webp" alt="Brown leather armchair with deep buttoned back" width="800" height="800" loading="lazy">
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -31,20 +37,35 @@ path: /
 
 <section class="section">
   <div class="wrap">
+    <p class="eyebrow">Our services</p>
     <h2>What we do</h2>
     <ul class="cards">{{servicesHome}}</ul>
-    <p><a href="/services/">See everything we do</a></p>
+    <p class="more-link"><a href="/services/">See everything we do <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  </div>
+</section>
+
+<section class="section steps-section">
+  <div class="wrap">
+    <p class="eyebrow">Getting started</p>
+    <h2>Asking for a quote is easy</h2>
+    <ol class="steps">
+      <li data-reveal><span class="step-n" aria-hidden="true">1</span><h3>Tell us what you have</h3><p>Fill in the short form, or give us a ring. It only takes a minute.</p></li>
+      <li data-reveal><span class="step-n" aria-hidden="true">2</span><h3>Send a photo</h3><p>A quick photo from your phone helps us see what needs doing.</p></li>
+      <li data-reveal><span class="step-n" aria-hidden="true">3</span><h3>We come back to you</h3><p>We reply {{responseTime}} with what we can do and what it would cost.</p></li>
+    </ol>
+    <p><a class="btn" href="/contact/">Start your enquiry <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
   </div>
 </section>
 
 <section class="section section-tint">
   <div class="wrap split">
     <div>
+      <p class="eyebrow">Recent work</p>
       <h2>See some of our work</h2>
       <p>Chairs, suites and antiques, from leather sofas to carved dining chairs.</p>
-      <p><a class="btn btn-quiet" href="/our-work/">Our work</a></p>
+      <p><a class="btn btn-quiet" href="/our-work/">Our work <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
     </div>
-    <img src="/img/antique-chair-striped-seat.webp" alt="Dark wooden antique chair with a carved back and a striped green, red and gold seat" width="800" height="800" loading="lazy">
+    <img class="framed" src="/img/antique-chair-striped-seat.webp" alt="Dark wooden antique chair with a carved back and a striped green, red and gold seat" width="800" height="800" loading="lazy">
   </div>
 </section>
 
