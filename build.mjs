@@ -75,7 +75,7 @@ const servicesHome = `<ul class="svc-grid">${services
   .map(
     (s) => `<li><a href="/services/#${s.id}">
   <img src="/img/${s.photo}.webp" srcset="/img/${s.photo}-480.webp 480w, /img/${s.photo}.webp 800w" sizes="(min-width: 800px) 33vw, 50vw" alt="${esc(s.alt)}" width="800" height="800" loading="lazy">
-  <h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>
+  <h3>${esc(s.title)}</h3>
 </a></li>`
   )
   .join('')}</ul>`;
