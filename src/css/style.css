@@ -309,7 +309,8 @@ address { font-style: normal; margin-bottom: 1em; }
 .svc-grid.svc-track { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scroll-padding-inline: 0; padding: 4px 2px 18px; margin: 0 -2px; grid-template-columns: none; }
 .svc-grid.svc-track > li { flex: 0 0 80vw; max-width: 380px; scroll-snap-align: start; }
 /* Home What We Do cards: square photo, then a serif title with a short gold rule on the cream page (no box, no colour blend) */
-.svc-grid.svc-track a { position: relative; display: block; height: 100%; background: none; border: 0; border-radius: 0; overflow: visible; }
+.svc-grid.svc-track { align-items: flex-start; }
+.svc-grid.svc-track a { position: relative; display: block; height: auto; background: none; border: 0; border-radius: 0; overflow: visible; }
 .svc-grid.svc-track img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; }
 .svc-grid.svc-track h3 { margin: 14px 2px 0; color: var(--burgundy); font-family: var(--serif); font-size: 1.45rem; line-height: 1.2; }
 .svc-grid.svc-track h3::before { content: ""; display: block; width: 44px; height: 3px; background: var(--gold); margin-bottom: 10px; }
