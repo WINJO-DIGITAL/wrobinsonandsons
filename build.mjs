@@ -156,6 +156,32 @@ const mapBlock = `<section class="map-block" aria-labelledby="map-h">
   </div>
 </section>`;
 
+// Customer reviews: wording is exactly as written on Cylex. Only the excerpts change, and the strongest phrases are highlighted.
+const reviewItems = [
+  { q: '…was immediately <mark>polite and professional</mark>.', who: 'Customer review on Cylex' },
+  { q: 'He was <mark>patient</mark> in advising my disabled friend of the best height and features of the chair and sofa she was choosing.', who: 'Customer review on Cylex' },
+  { q: 'He even visited her new retirement home, with a display sofa, to ensure it could fit through the doors and look right in her room.', who: 'Customer review on Cylex' },
+  { q: 'The quality, price of the furniture and <mark>personal service</mark> are <mark>second to none</mark>.', who: 'Customer review on Cylex' }
+];
+const reviewCard = (r) => `<figure class="review">
+  <div class="stars" role="img" aria-label="Rated 5 out of 5">★★★★★</div>
+  <blockquote><p>${r.q}</p></blockquote>
+  <figcaption>${esc(r.who)}</figcaption>
+</figure>`;
+const reviewsHome = `<section class="section reviews-section" aria-labelledby="rev-h">
+  <div class="wrap">
+    <h2 id="rev-h">What our customers say</h2>
+    <div class="review-grid">${reviewItems.slice(0, 3).map(reviewCard).join('')}</div>
+    <p class="more-link"><a href="/about/#reviews">Read more</a></p>
+  </div>
+</section>`;
+const reviewsFull = `<section class="section reviews-section" id="reviews" aria-labelledby="rev-f">
+  <div class="wrap">
+    <h2 id="rev-f">What our customers say</h2>
+    <div class="review-grid">${reviewItems.map(reviewCard).join('')}</div>
+  </div>
+</section>`;
+
 const visitBlock = `<section class="section visit">
   <div class="wrap visit-grid">
     <div>
@@ -189,6 +215,8 @@ const data = {
   footerServices,
   visitBlock,
   mapBlock,
+  reviewsHome,
+  reviewsFull,
   phoneTel,
   phoneText,
   servicesFull,
