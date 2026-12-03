@@ -83,9 +83,14 @@
     "services": "Yell and the client screenshot list the same items (single chairs, fireside chairs, headboards, dining chairs, three-piece suites, stools, Parker knolls, free estimates and deliveries). The site still shows only what the owner has confirmed.",
     "googleProfile": "A Google Business Profile exists (brief F-29). Its category is \"Upholstery Shop\" and its service list is in brief F-31. Nothing from it is shown on the site until the owner confirms it.",
     "contactForm": "No online form. Enquiries are by phone or in person. Email, response time, retention and Turnstile are not needed while this is false.",
-    "sameAs": "Profile URLs (Google Business Profile, Facebook, Yell) once the owner confirms them. They are added to the structured data on the home page."
+    "sameAs": "Profile URLs (Google Business Profile, Facebook, Yell) once the owner confirms them. They are added to the structured data on the home page.",
+    "reviewLinks": "Public links to where the reviews live (the Google Business Profile reviews page and the Cylex listing). When set, 'Read all our reviews' links go there and they join the structured data. Leave empty until the owner confirms them."
   },
   "contactForm": false,
   "phone2": "07890 647906",
-  "sameAs": []
+  "sameAs": [],
+  "reviewLinks": {
+    "google": "",
+    "cylex": ""
+  }
 }

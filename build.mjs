@@ -210,27 +210,45 @@ const mapBlock = `<section class="map-block" aria-label="Map">
 
 // Customer reviews: wording is exactly as written on Cylex. Only the excerpts change.
 const reviewItems = [
-  { q: '…was immediately polite and professional.', who: 'Customer review on Cylex' },
+  { q: 'The quality, price of the furniture and personal service are second to none.', who: 'Customer review on Cylex' },
   { q: 'He was patient in advising my disabled friend of the best height and features of the chair and sofa she was choosing.', who: 'Customer review on Cylex' },
   { q: 'He even visited her new retirement home, with a display sofa, to ensure it could fit through the doors and look right in her room.', who: 'Customer review on Cylex' },
-  { q: 'The quality, price of the furniture and personal service are second to none.', who: 'Customer review on Cylex' }
+  { q: '…was immediately polite and professional.', who: 'Customer review on Cylex' }
 ];
 const reviewCard = (r) => `<figure class="review">
   <div class="stars" role="img" aria-label="Rated 5 out of 5">★★★★★</div>
   <blockquote><p>${r.q}</p></blockquote>
   <figcaption>${esc(r.who)}</figcaption>
 </figure>`;
+// Links to where the reviews live. Only real, owner-confirmed URLs are shown; previews flag the gap.
+const reviewLinks = cfg.reviewLinks || {};
+const sameAsAll = [...new Set([...(cfg.sameAs || []), reviewLinks.google, reviewLinks.cylex].filter(Boolean))];
+const reviewSources = [
+  reviewLinks.google ? `<a href="${esc(reviewLinks.google)}" rel="noopener">Read our Google reviews</a>` : '',
+  reviewLinks.cylex ? `<a href="${esc(reviewLinks.cylex)}" rel="noopener">Read our reviews on Cylex</a>` : ''
+].filter(Boolean);
+const reviewSourceLinks = reviewSources.length
+  ? `<p class="more-link review-sources">${reviewSources.join(' <span aria-hidden="true">·</span> ')}</p>`
+  : production ? '' : `<p>${tbc('Links to our Google and Cylex reviews')}</p>`;
+const reviewsStrip = `<section class="section reviews-section reviews-strip" aria-label="What customers say">
+  <div class="wrap">
+    <div class="review-grid review-grid-2">${[reviewItems[0], reviewItems[1]].map(reviewCard).join('')}</div>
+    <p class="more-link"><a href="/about/#reviews">Read more of what customers say</a></p>
+  </div>
+</section>`;
 const reviewsHome = `<section class="section reviews-section" aria-labelledby="rev-h">
   <div class="wrap">
     <h2 id="rev-h">What Our Customers Say</h2>
     <div class="review-grid">${reviewItems.slice(0, 3).map(reviewCard).join('')}</div>
     <p class="more-link"><a href="/about/#reviews">Read All Our Reviews</a></p>
+    ${reviewSourceLinks}
   </div>
 </section>`;
 const reviewsFull = `<section class="section reviews-section" id="reviews" aria-labelledby="rev-f">
   <div class="wrap">
     <h2 id="rev-f">What Our Customers Say</h2>
     <div class="review-grid">${reviewItems.map(reviewCard).join('')}</div>
+    ${reviewSourceLinks}
   </div>
 </section>`;
 
@@ -299,6 +317,7 @@ const data = {
   mapBlock,
   reviewsHome,
   reviewsFull,
+  reviewsStrip,
   phoneTel,
   phoneText,
   servicesFull,
@@ -373,7 +392,7 @@ for (const file of readdirSync(join(src, 'pages')).sort()) {
         address: { '@type': 'PostalAddress', streetAddress: a.line1, addressLocality: a.town, addressRegion: 'Lancashire', postalCode: a.postcode, addressCountry: 'GB' },
         openingHoursSpecification: cfg.hours.filter((h) => !h.closed).map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: h.open, closes: h.close })),
         ...(cfg.claims.established.confirmed && cfg.claims.established.value ? { foundingDate: String(cfg.claims.established.value) } : {}),
-        ...(cfg.sameAs && cfg.sameAs.length ? { sameAs: cfg.sameAs } : {}),
+        ...(sameAsAll.length ? { sameAs: sameAsAll } : {}),
         hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Upholstery and furnishing services', itemListElement: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.text } })) }
       });
     } else if (path !== '/404.html' && meta.index !== 'no') {

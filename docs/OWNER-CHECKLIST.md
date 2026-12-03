@@ -31,3 +31,9 @@ The form, thank-you page, photo upload and privacy wording are built and tested.
 13. **Guarantee, home visits, free quotes, typical timescales, delivery area, payment methods.** The site says none of these because none is confirmed. Each one the owner confirms (set the matching `claims.*` flag, or tell us the wording) can be added where customers look for it.
 14. **Profile links** (Google Business Profile, Facebook, Yell): add them to `sameAs` in `site.config.json` so they appear in the home page's structured data.
 15. **Area pages** (for example Fulwood, Penwortham, Chorley) only once the owner confirms which areas are served, so every page says something true and different.
+
+## Getting more from the reviews you already have (no new photos needed)
+
+16. **Links to where your reviews live.** Paste the public Google reviews link and your Cylex listing link into `reviewLinks` in `site.config.json` (`google` and `cylex`). The site then shows "Read our Google reviews" and "Read our reviews on Cylex" under the reviews and adds both to the structured data. Leave them empty until you have checked the links open the right page.
+17. **Ask every finished customer for a Google review.** See `docs/REVIEW-REQUEST.md` for wording you can text or print on a card. A visible, real count of reviews does more for trust than any wording on the site.
+18. **Tell us the review count and average once it is checked on Google.** Only a rating you can show on the Google page itself should go on the site.

@@ -66,3 +66,21 @@ test('FAQ makes no promises the site has not confirmed', () => {
   const text = build()('faq/index.html').replace(/<[^>]+>/g, ' ');
   for (const banned of [/guarantee/i, /home visit/i, /free (quote|estimate)/i, /weeks/i, /£/]) assert.doesNotMatch(text, banned);
 });
+
+test('reviews: strongest first, strip on services and contact, no source links until confirmed', () => {
+  const out = build();
+  assert.match(out('index.html'), /second to none[\s\S]*patient in advising/);
+  assert.match(out('services/index.html'), /reviews-strip/);
+  assert.match(out('contact/index.html'), /reviews-strip/);
+  assert.doesNotMatch(out('about/index.html'), /Read our Google reviews/);
+  const prod = build(ready, ['--production']);
+  assert.doesNotMatch(prod('about/index.html'), /review-sources/);
+});
+
+test('reviews: confirmed source links appear and join the structured data', () => {
+  const links = { google: 'https://example.test/google-reviews', cylex: 'https://example.test/cylex' };
+  const out = build({ ...ready, reviewLinks: links }, ['--production']);
+  assert.match(out('about/index.html'), /Read our Google reviews/);
+  assert.match(out('index.html'), /Read our reviews on Cylex/);
+  assert.ok(out('index.html').includes('"sameAs"') && out('index.html').includes(links.google));
+});
