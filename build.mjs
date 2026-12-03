@@ -146,7 +146,7 @@ const homeWork = `<div class="work-carousel" data-carousel>
   .join('')}</ul>
 <div class="work-nav" hidden>
   <button type="button" class="work-prev" aria-label="Previous photo">&lsaquo;</button>
-  <div class="work-dots" aria-hidden="true"></div>
+  <div class="work-dots"></div>
   <button type="button" class="work-next" aria-label="Next photo">&rsaquo;</button>
 </div>
 </div>`;
