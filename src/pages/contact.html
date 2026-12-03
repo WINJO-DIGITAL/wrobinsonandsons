@@ -6,7 +6,7 @@ path: /contact/
 <section class="page-head">
   <div class="wrap">
     <h1>Contact Us</h1>
-    <p class="lead">The quickest way to reach us is to ring or call in during opening hours.</p>
+    <p class="lead">{{#if hasForm}}Ring us, call in, or send an enquiry any time, including evenings and weekends.{{/if}}{{#if phoneOnlyFlag}}The quickest way to reach us is to ring or call in during opening hours.{{/if}}</p>
   </div>
 </section>
 <section class="section">
@@ -26,4 +26,5 @@ path: /contact/
     </aside>
   </div>
 </section>
+{{#if hasForm}}<section class="section section-tint"><div class="wrap form-wrap">{{formBlock}}</div></section>{{/if}}
 {{mapBlock}}

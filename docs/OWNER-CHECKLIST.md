@@ -15,3 +15,19 @@ Each item below is something only the owner can supply or set up. Nothing here h
 5. **Before and after photos.** The same chair or sofa before and after, with the customer's permission.
 6. **A straight-on photo of the van.** Taken level from the side, so the header logo is not slanted.
 7. **Search Console.** Once the domain is live, add it at search.google.com/search-console and submit /sitemap.xml.
+
+## Switching on the enquiry form (built, waiting for the owner)
+
+The form, thank-you page, photo upload and privacy wording are built and tested. They stay off until these are supplied, because nothing is published without the owner's sign-off.
+
+8. **An email address for enquiries**, and a sending address on a domain verified in Resend (needs the domain from item 1).
+9. **How quickly you reply** (for example "by the next working day") and **how long you keep enquiry details** (for example 12 months).
+10. Then, in `site.config.json`: set `contactForm` to `true` and fill in `email`, `responseTime`, `retention`, `legalName` and `turnstileSiteKey` (a free Cloudflare Turnstile key). Set `RESEND_API_KEY`, `ENQUIRY_TO`, `ENQUIRY_FROM` and `TURNSTILE_SECRET_KEY` in Vercel (see README). Run the live form tests in brief section 8.3 before announcing it.
+
+## Things that would lift the site further, only the owner can supply
+
+11. **Google reviews.** A Google Business Profile exists. Ask past customers to review it, then add the real reviews (and the average) to the site. Do not use made-up or paraphrased reviews.
+12. **Before and after photos** of the same piece, with the customer's permission, and one line on what was done to each.
+13. **Guarantee, home visits, free quotes, typical timescales, delivery area, payment methods.** The site says none of these because none is confirmed. Each one the owner confirms (set the matching `claims.*` flag, or tell us the wording) can be added where customers look for it.
+14. **Profile links** (Google Business Profile, Facebook, Yell): add them to `sameAs` in `site.config.json` so they appear in the home page's structured data.
+15. **Area pages** (for example Fulwood, Penwortham, Chorley) only once the owner confirms which areas are served, so every page says something true and different.

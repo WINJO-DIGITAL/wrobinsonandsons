@@ -20,6 +20,7 @@
 <script src="/js/work-carousel.js" defer></script>
 <script src="/js/bar-reveal.js" defer></script>
 {{jsonld}}
+{{pageScripts}}
 </head>
 <body class="{{bodyClass}}">
 <a class="skip" href="#main">Skip to content</a>
@@ -54,22 +55,22 @@
       <img src="/img/wrobinson-logo-reversed.svg" alt="{{tradingName}}, {{descriptor}}" width="1157" height="208" class="footer-logo">
     </div>
     <div>
-      <h2>What We Do</h2>
+      <p class="footer-title">What We Do</p>
       {{footerServices}}
     </div>
     <div>
-      <h2>Find Us</h2>
+      <p class="footer-title">Find Us</p>
       <address>{{addressBlock}}</address>
       <p>{{phone}}</p>
       <p><a href="{{mapsUrl}}">Get Directions</a></p>
     </div>
     <div>
-      <h2>Opening Hours</h2>
+      <p class="footer-title">Opening Hours</p>
       {{hoursTable}}
     </div>
   </div>
   <div class="wrap footer-base">
-    <p>&copy; {{tradingName}}. <a href="/privacy/">Privacy Notice</a></p>
+    <p>&copy; {{tradingName}}. <a href="/faq/">Questions</a> &middot; <a href="/privacy/">Privacy Notice</a></p>
     <p class="stamp"><span class="stamp-mark" aria-hidden="true"></span>Website by WINJO Digital</p>
   </div>
 </footer>

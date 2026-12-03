@@ -82,8 +82,10 @@
     "afterHours": "Shown on the Yell profile (YELL-P and the client screenshot YELL-M) as the after-hours number. Keep showAfterHours false until the owner confirms it.",
     "services": "Yell and the client screenshot list the same items (single chairs, fireside chairs, headboards, dining chairs, three-piece suites, stools, Parker knolls, free estimates and deliveries). The site still shows only what the owner has confirmed.",
     "googleProfile": "A Google Business Profile exists (brief F-29). Its category is \"Upholstery Shop\" and its service list is in brief F-31. Nothing from it is shown on the site until the owner confirms it.",
-    "contactForm": "No online form. Enquiries are by phone or in person. Email, response time, retention and Turnstile are not needed while this is false."
+    "contactForm": "No online form. Enquiries are by phone or in person. Email, response time, retention and Turnstile are not needed while this is false.",
+    "sameAs": "Profile URLs (Google Business Profile, Facebook, Yell) once the owner confirms them. They are added to the structured data on the home page."
   },
   "contactForm": false,
-  "phone2": "07890 647906"
+  "phone2": "07890 647906",
+  "sameAs": []
 }
