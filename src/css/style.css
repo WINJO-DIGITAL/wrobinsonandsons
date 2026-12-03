@@ -251,4 +251,9 @@ address { font-style: normal; margin-bottom: 1em; }
 }
 
 /* hero background matched to the van photo's own backdrop, so the two read as one burgundy */
-.hero { background: radial-gradient(90% 110% at 72% 60%, #640010 0%, #5a0109 60%, #530008 100%); }
+.hero { background: #5a0109; }
+
+/* home hero: full van photo, its backdrop already replaced with the hero colour, no mask or box */
+.hero .hero-photo { width: 100%; max-width: none; margin: 0; border-radius: 0; box-shadow: none; -webkit-mask-image: none; mask-image: none; filter: none; }
+@media (min-width: 800px) { .hero .hero-photo { width: 100%; } }
+@media (max-width: 799px) { .hero-grid { gap: 28px; } }
