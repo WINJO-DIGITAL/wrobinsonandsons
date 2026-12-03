@@ -192,7 +192,8 @@ address { font-style: normal; margin-bottom: 1em; }
 /* mobile */
 .mobile-bar { transition: transform .25s ease, visibility .25s; position: fixed; inset: auto 0 0 0; z-index: 60; background: var(--white); border-top: 4px solid var(--burgundy); display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
 .mobile-bar .btn { min-height: 48px; padding: 8px 10px; font-size: 1rem; white-space: nowrap; }
-.mobile-bar .mobile-call { background: var(--burgundy); color: var(--white); }
+.mobile-bar .mobile-call { background: var(--gold); border-color: var(--gold); color: #3d0510; font-weight: 700; }
+.mobile-bar .mobile-call:hover, .mobile-bar .mobile-call:focus-visible { background: #e3bd6a; border-color: #e3bd6a; color: #3d0510; }
 @media (min-width: 800px) { .mobile-bar { display: none; } }
 
 .menu-toggle { display: none; }
