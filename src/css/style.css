@@ -409,7 +409,7 @@ address { font-style: normal; margin-bottom: 1em; }
 .work-track > li { flex: 0 0 100%; scroll-snap-align: center; }
 .work-track .gallery-link { border-radius: 14px; }
 .work-track .gallery-link img { aspect-ratio: 4 / 3; }
-.work-track .gallery-cap { font-size: 1.15rem; padding: 14px 18px; color: var(--ink); font-family: var(--serif); }
+.work-track .gallery-cap { font-size: 1.15rem; padding: 14px 18px; color: var(--burgundy); font-family: var(--serif); }
 .work-track:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
 .work-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
 .work-nav[hidden] { display: none; }
