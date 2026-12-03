@@ -145,6 +145,17 @@ const homeWork = `<ul class="gallery">${homeWorkFiles
 
 const footerServices = `<ul class="footer-links">${services.map((s) => `<li><a href="/services/#${s.id}">${esc(s.title)}</a></li>`).join('')}</ul>`;
 
+const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent(`${cfg.tradingName}, ${addressLine}`)}&output=embed`;
+const mapBlock = `<section class="map-block" aria-labelledby="map-h">
+  <div class="wrap">
+    <h2 id="map-h">Find us on the map</h2>
+    <div class="map-frame">
+      <iframe src="${esc(mapEmbed)}" title="Map showing W. Robinson &amp; Son, ${esc(addressLine)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+    <p class="map-actions"><a class="btn" href="${esc(mapsUrl)}">Open in Google Maps</a><span class="map-address">${esc(a.line1)}, ${esc(a.area)}, ${esc(a.town)}, ${esc(a.postcode)}</span></p>
+  </div>
+</section>`;
+
 const visitBlock = `<section class="section visit">
   <div class="wrap visit-grid">
     <div>
@@ -177,6 +188,7 @@ const data = {
   homeWork,
   footerServices,
   visitBlock,
+  mapBlock,
   phoneTel,
   phoneText,
   servicesFull,
