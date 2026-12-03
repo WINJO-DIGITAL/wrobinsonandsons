@@ -96,13 +96,13 @@ const servicesFull = services
   .join('\n');
 
 const gallery = [
-  { g: 'Chairs', f: 'red-velvet-armchair', alt: 'Armchair in red velvet with a red and cream floral back and seat', cap: 'Armchair in red velvet with a floral back' },
-  { g: 'Chairs', f: 'grey-floral-armchair', alt: 'Grey armchair with a floral back and seat and a diamond-pattern cushion', cap: 'Grey armchair with a floral back and seat' },
-  { g: 'Antiques', f: 'antique-chair-striped-seat', alt: 'Dark wooden antique chair with a carved back and a striped green, red and gold seat', cap: 'Antique chair with a striped silk-effect seat and brass studs' },
-  { g: 'Leather Suites', f: 'leather-three-seater', alt: 'Brown leather three-seater sofa', cap: 'Brown leather three-seater sofa' },
-  { g: 'Leather Suites', f: 'leather-armchair', alt: 'Brown leather armchair', cap: 'Brown leather armchair' },
-  { g: 'Showroom', f: 'showroom', alt: 'A display of fabric sofas and chairs with table lamps', cap: 'Our showroom on Plungington Road' },
-  { g: 'In the Workshop', f: 'chair-stripped-to-frame', alt: 'Wooden-framed armchair stripped back to the frame, with a staple gun, hammer and scissors on the floor', cap: 'A chair stripped back to the frame, ready to be rebuilt' }
+  { g: 'Chairs', f: 'red-velvet-armchair', alt: 'Armchair in red velvet with a red and cream floral back and seat', cap: 'Armchair in Red Velvet with a Floral Back' },
+  { g: 'Chairs', f: 'grey-floral-armchair', alt: 'Grey armchair with a floral back and seat and a diamond-pattern cushion', cap: 'Grey Armchair with a Floral Back and Seat' },
+  { g: 'Antiques', f: 'antique-chair-striped-seat', alt: 'Dark wooden antique chair with a carved back and a striped green, red and gold seat', cap: 'Antique Chair with a Striped Silk-Effect Seat and Brass Studs' },
+  { g: 'Leather Suites', f: 'leather-three-seater', alt: 'Brown leather three-seater sofa', cap: 'Brown Leather Three-Seater Sofa' },
+  { g: 'Leather Suites', f: 'leather-armchair', alt: 'Brown leather armchair', cap: 'Brown Leather Armchair' },
+  { g: 'Showroom', f: 'showroom', alt: 'A display of fabric sofas and chairs with table lamps', cap: 'Our Showroom on Plungington Road' },
+  { g: 'In the Workshop', f: 'chair-stripped-to-frame', alt: 'Wooden-framed armchair stripped back to the frame, with a staple gun, hammer and scissors on the floor', cap: 'A Chair Stripped Back to the Frame, Ready to Be Rebuilt' }
 ];
 const altFor = (i) => (i.alt.trim().toLowerCase() === i.cap.trim().toLowerCase() ? '' : esc(i.alt));
 const slug = (g) => g.replace(/\W+/g, '-').toLowerCase();
@@ -216,7 +216,7 @@ const deliveryBlock = `<section class="section delivery" aria-labelledby="delive
   <div class="wrap delivery-grid">
     <div class="delivery-copy">
       <h2 id="delivery-h">Delivery</h2>
-      <p class="delivery-lead">Call us to arrange a delivery.</p>
+      <p class="delivery-lead">Call Us to Arrange a Delivery.</p>
       <p class="big-phone">${phoneHtml}</p>
       ${claim('deliveryArea') ? `<p class="delivery-area">${claim('deliveryArea')}</p>` : ''}
       <p class="actions"><a class="btn btn-quiet" href="/contact/">Contact Us</a></p>
