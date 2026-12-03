@@ -50,12 +50,11 @@ function claim(key) {
   return '';
 }
 
-const phoneHtml = cfg.phone
-  ? `<a class="call" href="tel:${toTel(cfg.phone)}">${esc(cfg.phone)}</a>`
-  : tbc('Phone number to confirm');
-const phoneBlock = cfg.phone
-  ? `<a href="tel:${toTel(cfg.phone)}">${esc(cfg.phone)}</a>`
-  : tbc(`Phone to confirm (van: ${cfg.phoneCandidates[0]}, Yell: ${cfg.phoneCandidates[1]})`);
+const phones = [cfg.phone, cfg.phone2].filter(Boolean);
+const phoneLink = (n, cls) => `<a${cls ? ` class="${cls}"` : ''} href="tel:${toTel(n)}">${esc(n)}</a>`;
+const phoneHtml = phones.length ? phones.map((n) => phoneLink(n, 'call')).join(' <span class="amp">&amp;</span> ') : tbc('Phone number to confirm');
+const headerPhone = phones.length ? phoneLink(phones[0], 'call') : tbc('Phone number to confirm');
+const phoneBlock = phones.length ? phones.map((n) => phoneLink(n)).join('<br>') : tbc('Phone to confirm');
 const emailHtml = cfg.email ? `<a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a>` : tbc('Email address to confirm');
 
 const hoursTable = `<table class="hours"><caption class="visually-hidden">Opening hours</caption><tbody>${cfg.hours
@@ -68,7 +67,8 @@ const services = [
   { id: 'repairs', title: 'Repairs and re-springing', text: 'Sagging seats, broken springs and worn frames put right, so a good piece of furniture lasts longer.', photo: 'chair-stripped-to-frame', alt: 'Wooden-framed armchair stripped back to the frame, with upholstery tools on the floor' },
   { id: 'foam', title: 'New foam cushion interiors', text: 'Replacement foam for cushions that have lost their shape.', photo: 'leather-three-seater', alt: 'Brown leather three-seater sofa' },
   { id: 'antiques', title: 'Antique restoration', text: 'Careful re-covering and repair of older and antique chairs and furniture.', photo: 'antique-chair-striped-seat', alt: 'Dark wooden antique chair with a carved back and a striped green, red and gold seat' },
-  { id: 'chairs', title: 'Chairs, stools and headboards', text: 'Single chairs, fireside chairs, dining chairs, stools and headboards, re-covered to look like new.', photo: 'red-velvet-armchair', alt: 'Armchair in red velvet with a red and cream floral back and seat' }
+  { id: 'chairs', title: 'Chairs, stools and headboards', text: 'Single chairs, fireside chairs, dining chairs, stools and headboards, re-covered to look like new.', photo: 'red-velvet-armchair', alt: 'Armchair in red velvet with a red and cream floral back and seat' },
+  { id: 'furniture', title: 'Furniture, beds and fitted carpets', text: 'Furniture including Bridgecraft, Sealy beds and fitted carpets, from our showroom on Plungington Road.', photo: 'showroom', alt: 'A display of fabric sofas and chairs with table lamps' }
 ];
 const arrow = '<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>';
 const servicesHome = `<ul class="svc-grid">${services
@@ -133,8 +133,8 @@ const turnstile = cfg.turnstileSiteKey
 const turnstileScript = cfg.turnstileSiteKey ? '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>' : '';
 const payments = claim('payments');
 
-const phoneTel = cfg.phone ? `tel:${toTel(cfg.phone)}` : '#';
-const phoneText = cfg.phone ? esc(cfg.phone) : tbc('Phone to confirm');
+const phoneTel = phones.length ? `tel:${toTel(phones[0])}` : '#';
+const phoneText = phones.length ? esc(phones[0]) : tbc('Phone to confirm');
 const homeWorkFiles = ['red-velvet-armchair', 'antique-chair-striped-seat', 'leather-three-seater', 'grey-floral-armchair', 'leather-armchair', 'chair-stripped-to-frame'];
 const homeWork = `<ul class="gallery">${homeWorkFiles
   .map((f) => gallery.find((g) => g.f === f))
@@ -231,7 +231,7 @@ for (const file of readdirSync(join(src, 'pages')).sort()) {
     .map(([href, label]) => `<li><a href="${href}"${href === path ? ' aria-current="page"' : ''}>${label}</a></li>`)
     .join('');
   const indexable = meta.index !== 'no' && production;
-  const hasAll = cfg.phone && base;
+  const hasAll = phones.length && base;
   const jsonld =
     path === '/' && production && hasAll
       ? `<script type="application/ld+json">${JSON.stringify({
@@ -239,7 +239,7 @@ for (const file of readdirSync(join(src, 'pages')).sort()) {
           '@type': 'LocalBusiness',
           name: cfg.tradingName,
           url: base,
-          telephone: cfg.phone,
+          telephone: phones,
           ...(cfg.email ? { email: cfg.email } : {}),
           image: base + '/img/red-velvet-armchair.webp',
           address: { '@type': 'PostalAddress', streetAddress: a.line1, addressLocality: a.town, addressRegion: 'Lancashire', postalCode: a.postcode, addressCountry: 'GB' },
@@ -265,6 +265,7 @@ for (const file of readdirSync(join(src, 'pages')).sort()) {
     jsonld,
     nav,
     headerCall: phoneHtml,
+    headerPhone,
     draftBanner: production ? '' : '<div class="draft-banner" role="note">Draft preview. Items marked <span class="tbc">like this</span> are waiting for the owner to confirm. Not for publishing.</div>',
     bodyClass: meta.bodyClass || ''
   };

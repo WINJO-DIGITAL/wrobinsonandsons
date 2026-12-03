@@ -8,7 +8,7 @@
     "town": "Preston",
     "postcode": "PR2 3PQ"
   },
-  "phone": "01772 719598",
+  "phone": "07772 719624",
   "phoneCandidates": [
     "01772 715598",
     "01772 719598"
@@ -48,7 +48,7 @@
     },
     "established": {
       "text": "Established",
-      "value": "1947",
+      "value": "1936",
       "confirmed": true
     },
     "payments": {
@@ -77,12 +77,13 @@
     "logo": true
   },
   "_notes": {
-    "phone": "Brief fact F-11 vs F-12: the van reads 01772 715598, Yell lists 01772 719598. Do not set until the owner confirms.",
+    "phone": "Owner: whatever the van says is the source of truth. Van: 07772 719624 and 07890 647906, Est. 1936, Re-upholstery, Furniture, Fitted carpets, Bridgecraft, Sealy beds.",
     "confirmed": "Set each flag to true only when the owner has signed off that item (brief section 8.1).",
     "afterHours": "Shown on the Yell profile (YELL-P and the client screenshot YELL-M) as the after-hours number. Keep showAfterHours false until the owner confirms it.",
     "services": "Yell and the client screenshot list the same items (single chairs, fireside chairs, headboards, dining chairs, three-piece suites, stools, Parker knolls, free estimates and deliveries). The site still shows only what the owner has confirmed.",
     "googleProfile": "A Google Business Profile exists (brief F-29). Its category is \"Upholstery Shop\" and its service list is in brief F-31. Nothing from it is shown on the site until the owner confirms it.",
     "contactForm": "No online form. Enquiries are by phone or in person. Email, response time, retention and Turnstile are not needed while this is false."
   },
-  "contactForm": false
+  "contactForm": false,
+  "phone2": "07890 647906"
 }
