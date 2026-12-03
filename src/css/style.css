@@ -269,3 +269,7 @@ address { font-style: normal; margin-bottom: 1em; }
 
 /* the band under the hero uses the same burgundy as the hero and the van backdrop */
 .trust { background: #5a0109; }
+
+/* header logo: the lettering cut from the van, so the header and the van match */
+.brand img { width: clamp(220px, 22vw, 290px); height: auto; }
+@media (max-width: 799px) { .brand img { width: 230px; } }
