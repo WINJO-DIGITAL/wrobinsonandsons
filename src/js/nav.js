@@ -12,11 +12,12 @@
   const setOpen = (open, { returnFocus = false } = {}) => {
     btn.setAttribute('aria-expanded', String(open));
     panel.hidden = !open;
+    panel.classList.toggle('open', open);
     if (!open && returnFocus) btn.focus();
   };
   const sync = () => {
     if (mobile.matches) setOpen(false);
-    else { panel.hidden = false; btn.setAttribute('aria-expanded', 'false'); }
+    else { panel.hidden = false; panel.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
   };
   sync();
   mobile.addEventListener('change', sync);

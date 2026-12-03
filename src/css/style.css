@@ -289,3 +289,6 @@ address { font-style: normal; margin-bottom: 1em; }
 .tick-list { list-style: none; padding: 0; margin: 0 0 1.2em; }
 .tick-list li { position: relative; padding: 6px 0 6px 28px; }
 .tick-list li::before { content: ""; position: absolute; left: 4px; top: 13px; width: 7px; height: 12px; border: solid var(--gold); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+
+/* Menu starts closed on phones as soon as the page paints (js-flag.js runs first), so nothing jumps when the menu script loads. */
+@media (max-width: 799px) { html.js .nav-panel:not(.open) { display: none; } }
