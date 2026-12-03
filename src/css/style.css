@@ -190,7 +190,7 @@ address { font-style: normal; margin-bottom: 1em; }
 .stamp-mark { width: 8px; height: 8px; border-radius: 50%; background: #e8d9c4; display: inline-block; }
 
 /* mobile */
-.mobile-bar { position: fixed; inset: auto 0 0 0; z-index: 60; background: var(--white); border-top: 4px solid var(--burgundy); display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
+.mobile-bar { transition: transform .25s ease, visibility .25s; position: fixed; inset: auto 0 0 0; z-index: 60; background: var(--white); border-top: 4px solid var(--burgundy); display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
 .mobile-bar .btn { min-height: 48px; padding: 8px 10px; font-size: 1rem; white-space: nowrap; }
 .mobile-bar .mobile-call { background: var(--burgundy); color: var(--white); }
 @media (min-width: 800px) { .mobile-bar { display: none; } }
@@ -419,3 +419,8 @@ address { font-style: normal; margin-bottom: 1em; }
 .work-dot { position: relative; width: 24px; height: 24px; border: 0; padding: 0; background: none; cursor: pointer; }
 .work-dot::before { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 12px; height: 12px; border-radius: 6px; background: #c9bdb6; transition: width .2s; }
 .work-dot[aria-current="true"]::before { width: 30px; background: var(--burgundy); }
+
+/* Home only: the call bar is hidden while the hero buttons are on screen, then slides up */
+.bar-reveal .mobile-bar { transform: translateY(100%); visibility: hidden; }
+.bar-reveal.bar-shown .mobile-bar { transform: none; visibility: visible; }
+@media (min-width: 800px) { .bar-reveal .mobile-bar { display: none; } }
