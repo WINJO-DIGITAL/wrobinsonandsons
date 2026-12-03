@@ -10,6 +10,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
 <script src="/js/nav.js" defer></script>
+<script src="/js/progress.js" defer></script>
 {{jsonld}}
 </head>
 <body class="{{bodyClass}}">
@@ -25,6 +26,7 @@
     <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
   </div>
   <nav id="site-nav" class="wrap nav-panel" aria-label="Main"><ul class="nav">{{nav}}</ul></nav>
+  <div class="progress" aria-hidden="true"></div>
 </header>
 
 <main id="main">
@@ -54,6 +56,7 @@
   </div>
   <div class="wrap footer-base">
     <p>&copy; {{tradingName}}. <a href="/privacy/">Privacy notice</a></p>
+    <p class="stamp"><span class="stamp-mark" aria-hidden="true"></span>Website by WINJO Digital</p>
   </div>
 </footer>
 

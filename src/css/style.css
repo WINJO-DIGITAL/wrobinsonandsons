@@ -190,3 +190,54 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
   .js .nav-panel .nav a { display: block; width: 100%; padding: 12px 14px; font-size: 1.05rem; }
   .js .nav-panel .nav a[aria-current="page"] { box-shadow: inset 4px 0 0 var(--burgundy); border-radius: 6px; }
 }
+
+/* ---------- signature details ---------- */
+
+/* Scroll progress: sits on the bottom edge of the sticky header */
+.progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--burgundy); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .progress { transition: none; } }
+
+/* Section dividers: piping with tufted diamonds, as on a buttoned chair back.
+   Drawn between every pair of sections in <main>. Dark sections get a light version. */
+main > section + section::before {
+  content: ""; display: block; height: 28px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='28' viewBox='0 0 40 28'%3E%3Cpath d='M0 9.5H40M0 18.5H40' stroke='%23d8cdbd' stroke-width='1'/%3E%3Cpath d='M20 11l3.5 3.5L20 18l-3.5-3.5z' fill='%23d8cdbd'/%3E%3C/svg%3E");
+  background-repeat: repeat-x; background-position: center;
+}
+main > section.cta::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='28' viewBox='0 0 40 28'%3E%3Cpath d='M0 9.5H40M0 18.5H40' stroke='%23ffffff' stroke-opacity='.35' stroke-width='1'/%3E%3Cpath d='M20 11l3.5 3.5L20 18l-3.5-3.5z' fill='%23ffffff' fill-opacity='.45'/%3E%3C/svg%3E"); }
+main > section.trust::before { display: none; }
+main > section.cta { position: relative; }
+
+/* Hero */
+.hero { background: var(--tint); position: relative; }
+.hero::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 28px; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='28' viewBox='0 0 40 28'%3E%3Cpath d='M0 9.5H40M0 18.5H40' stroke='%23d8cdbd' stroke-width='1'/%3E%3Cpath d='M20 11l3.5 3.5L20 18l-3.5-3.5z' fill='%23d8cdbd'/%3E%3C/svg%3E");
+  background-repeat: repeat-x; background-position: center; opacity: .6;
+}
+.hero-grid { display: grid; gap: 36px; padding: 40px 0 72px; align-items: center; }
+.eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--burgundy); margin: 0 0 14px; }
+.hero h1 { font-size: clamp(2.2rem, 5.4vw, 3.6rem); }
+.hero .lead { margin-bottom: 1.6em; }
+.hero .actions { margin-bottom: 1.8em; }
+.facts { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.facts li { position: relative; padding-left: 26px; font-weight: 600; color: var(--ink-soft); }
+.facts li::before { content: ""; position: absolute; left: 4px; top: .48em; width: 8px; height: 8px; background: var(--burgundy); transform: rotate(45deg); }
+.hero-figure { margin: 0; }
+.hero-figure {
+  margin: 0; padding: 8px; background: var(--white);
+  border-radius: 999px 999px 18px 18px / 260px 260px 18px 18px;
+  box-shadow: 0 18px 40px rgb(31 35 38 / .18); overflow: hidden;
+}
+.hero-figure img.arch {
+  width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block;
+  border-radius: 999px 999px 12px 12px / 250px 250px 12px 12px;
+}
+@media (min-width: 800px) {
+  .hero-grid { grid-template-columns: 1fr 1fr; padding: 72px 0 96px; gap: 56px; }
+  .hero-figure { max-width: 480px; justify-self: end; width: 100%; }
+}
+
+/* Footer credit */
+.stamp { margin: 14px 0 0; display: flex; align-items: center; gap: 8px; font-size: .9rem; color: #c9c3ba; }
+.stamp-mark { width: 9px; height: 9px; background: #e8d9c4; transform: rotate(45deg); display: inline-block; }
