@@ -493,9 +493,9 @@ main a:not(.btn):not(.gallery-link):not(.map-open):not(.svc-grid a):not(.nav a):
 html:not(.js) .js-only { display: none; }
 
 /* Home hero (option F): headline and buttons on burgundy, three recent jobs beside or below them. No text over a photo. */
+/* White hero to match the header, with burgundy headline and gold italic. The Established band below is unchanged. */
 /* Warm cream hero with burgundy headline and gold italic. The Established band below is unchanged. */
-/* Warm cream hero with burgundy headline and gold italic. The Established band below is unchanged. */
-.hero.hero-f { background: #f6efe4; color: #2a1b1f; }
+.hero.hero-f { background: var(--white); color: #2a1b1f; }
 .hero-f-inner { padding: 26px 0 22px; }
 .hero-f h1 { margin: 0 0 12px; color: var(--burgundy); font-size: clamp(1.95rem, 8vw, 2.6rem); font-weight: 500; line-height: 1.1; text-wrap: balance; }
 .hero-f h1 em { display: block; font-style: italic; font-weight: 400; color: #9a6b1f; }
