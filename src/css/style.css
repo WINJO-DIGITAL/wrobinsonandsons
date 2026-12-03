@@ -70,8 +70,8 @@ p { margin: 0 0 1em; }
 .lead { font-size: 1.2rem; color: var(--ink-soft); max-width: 36em; }
 .hero-phone { font-size: 1.9rem; font-weight: 700; margin: 0 0 .7em; }
 .hero-phone .call { color: var(--ink); text-decoration: none; }
-.hero-photo { width: 100%; max-width: 520px; justify-self: center; border-radius: var(--radius); }
-@media (min-width: 800px) { .hero-grid { grid-template-columns: 1.1fr .9fr; gap: 56px; padding: 56px 0; } .hero-photo { justify-self: end; } }
+.hero-photo { width: 100%; height: auto; border-radius: var(--radius); }
+@media (min-width: 800px) { .hero-grid { grid-template-columns: 5fr 7fr; gap: 48px; padding: 56px 0; } }
 
 .trust { background: var(--ink); color: var(--white); }
 .trust ul { list-style: none; margin: 0; padding: 14px 0; display: flex; flex-wrap: wrap; gap: 6px 32px; justify-content: center; font-weight: 600; }
