@@ -167,3 +167,26 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 .mobile-bar .call { font-weight: 700; color: var(--ink); font-size: 1.1rem; }
 @media (min-width: 800px) { .mobile-bar { display: none; } }
 @media (max-width: 799px) { .header-phone { display: none; } .header-cta .btn { display: none; } .brand img { width: 220px; } }
+
+/* Menu button: only shown on phones, and only when JavaScript is running */
+.menu-toggle { display: none; }
+@media (max-width: 799px) {
+  .js .menu-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; min-width: 44px; padding: 8px 18px; margin-left: auto;
+    background: var(--burgundy); color: var(--white); border: 2px solid var(--burgundy);
+    border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer;
+  }
+  .js .menu-toggle[aria-expanded="true"] { background: var(--white); color: var(--burgundy); }
+  .js .menu-toggle:hover { background: var(--burgundy-dark); border-color: var(--burgundy-dark); color: var(--white); }
+  .js .menu-toggle[aria-expanded="true"]:hover { background: var(--tint); color: var(--burgundy-dark); }
+  .js .nav-panel {
+    position: absolute; top: 100%; right: 16px; left: auto; width: min(280px, calc(100% - 32px));
+    margin: 0; padding: 8px; background: var(--white); border: 1px solid var(--line);
+    border-radius: var(--radius); box-shadow: 0 12px 30px rgb(0 0 0 / .18); z-index: 70;
+  }
+  .js .nav-panel[hidden] { display: none; }
+  .js .nav-panel .nav { flex-direction: column; gap: 0; padding: 0; }
+  .js .nav-panel .nav a { display: block; width: 100%; padding: 12px 14px; font-size: 1.05rem; }
+  .js .nav-panel .nav a[aria-current="page"] { box-shadow: inset 4px 0 0 var(--burgundy); border-radius: 6px; }
+}

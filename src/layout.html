@@ -9,6 +9,7 @@
 {{canonical}}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
+<script src="/js/nav.js" defer></script>
 {{jsonld}}
 </head>
 <body class="{{bodyClass}}">
@@ -21,8 +22,9 @@
       <span class="header-phone">{{headerCall}}</span>
       <a class="btn" href="/contact/">Get a quote</a>
     </div>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
   </div>
-  <nav class="wrap" aria-label="Main"><ul class="nav">{{nav}}</ul></nav>
+  <nav id="site-nav" class="wrap nav-panel" aria-label="Main"><ul class="nav">{{nav}}</ul></nav>
 </header>
 
 <main id="main">
