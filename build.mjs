@@ -71,21 +71,21 @@ const services = [
   { id: 'chairs', title: 'Chairs, stools and headboards', text: 'Single chairs, fireside chairs, dining chairs, stools and headboards, re-covered to look like new.', photo: 'red-velvet-armchair', alt: 'Armchair in red velvet with a red and cream floral back and seat' }
 ];
 const arrow = '<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>';
-const servicesHome = `<ul class="svc-list">${services
+const servicesHome = `<ul class="svc-grid">${services
   .map(
-    (s) => `<li class="svc-row" data-reveal><a href="/services/#${s.id}">
+    (s) => `<li><a href="/services/#${s.id}">
   <img src="/img/${s.photo}.webp" alt="${esc(s.alt)}" width="800" height="800" loading="lazy">
-  <span class="svc-text"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></span>${arrow}
+  <h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>
 </a></li>`
   )
   .join('')}</ul>`;
 const parker = claim('parkerKnoll');
 const servicesFull = services
-  .map((s, i) => {
+  .map((s) => {
     const extra = s.id === 'chairs' && parker ? `<p class="extra">${parker}</p>` : '';
-    return `<article class="service" id="${s.id}" data-reveal>
+    return `<article class="service" id="${s.id}">
   <div class="service-media"><img src="/img/${s.photo}.webp" alt="${esc(s.alt)}" width="800" height="800" loading="lazy"></div>
-  <div class="service-copy"><p class="service-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</p><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p>${extra}<p><a class="btn btn-quiet" href="/contact/">Contact us about this ${arrow}</a></p></div>
+  <div class="service-copy"><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p>${extra}<p><a class="btn btn-quiet" href="/contact/">Contact us about this ${arrow}</a></p></div>
 </article>`;
   })
   .join('\n');
@@ -107,7 +107,7 @@ const galleryHtml = ['Chairs', 'Antiques', 'Leather suites', 'Showroom', 'In the
 <ul class="gallery">${gallery
       .filter((i) => i.g === g)
       .map(
-        (i) => `<li data-reveal><a class="gallery-link" href="/img/${i.f}.webp" data-caption="${esc(i.cap)}"><img src="/img/${i.f}.webp" alt="${esc(i.alt)}" width="800" height="800" loading="lazy"><span class="gallery-cap">${esc(i.cap)}</span><span class="zoom" aria-hidden="true"><svg class="i"><use href="#i-plus"/></svg></span></a></li>`
+        (i) => `<li><a class="gallery-link" href="/img/${i.f}.webp" data-caption="${esc(i.cap)}"><img src="/img/${i.f}.webp" alt="${esc(i.alt)}" width="800" height="800" loading="lazy"><span class="gallery-cap">${esc(i.cap)}</span></a></li>`
       )
       .join('')}</ul></section>`
   )
@@ -135,44 +135,26 @@ const payments = claim('payments');
 
 const phoneTel = cfg.phone ? `tel:${toTel(cfg.phone)}` : '#';
 const phoneText = cfg.phone ? esc(cfg.phone) : tbc('Phone to confirm');
-const openStatus =
-  h0 && !h0.closed && h0.days === 'Monday to Friday'
-    ? `<p class="open-status" data-days="1,2,3,4,5" data-open="${esc(h0.open)}" data-close="${esc(h0.close)}" hidden><span class="os-text"></span></p>`
-    : '';
-
-const faqItems = [
-  ['Where are you?', `We are at ${esc(addressLine)}. <a href="${esc(mapsUrl)}">Get directions</a>.`],
-  ['When are you open?', `We are open ${esc(hoursText)}.`],
-  ['How do I get a quote?', `Ring us on ${phoneHtml} or call in during opening hours and tell us what you have. We will talk through what it needs and what it would cost.`],
-  ['What do you work on?', 'Re-upholstery, repairs and re-springing, new foam cushions, antique restoration, made-to-measure suites, and chairs, stools and headboards.']
-];
-const faq = `<div class="faq-list">${faqItems.map(([q, ans]) => `<details><summary>${q}</summary><p>${ans}</p></details>`).join('')}</div>`;
-
-const bentoFiles = ['red-velvet-armchair', 'antique-chair-striped-seat', 'leather-three-seater', 'grey-floral-armchair', 'leather-armchair', 'chair-stripped-to-frame'];
-const bento = `<ul class="bento">${bentoFiles
+const homeWorkFiles = ['red-velvet-armchair', 'antique-chair-striped-seat', 'leather-three-seater', 'grey-floral-armchair', 'leather-armchair', 'chair-stripped-to-frame'];
+const homeWork = `<ul class="gallery">${homeWorkFiles
   .map((f) => gallery.find((g) => g.f === f))
   .map(
-    (i) => `<li data-reveal><a class="gallery-link" href="/img/${i.f}.webp" data-caption="${esc(i.cap)}"><img src="/img/${i.f}.webp" alt="${esc(i.alt)}" width="800" height="800" loading="lazy"><span class="gallery-cap">${esc(i.cap)}</span><span class="zoom" aria-hidden="true"><svg class="i"><use href="#i-plus"/></svg></span></a></li>`
+    (i) => `<li><a class="gallery-link" href="/img/${i.f}.webp" data-caption="${esc(i.cap)}"><img src="/img/${i.f}.webp" alt="${esc(i.alt)}" width="800" height="800" loading="lazy"><span class="gallery-cap">${esc(i.cap)}</span></a></li>`
   )
   .join('')}</ul>`;
 
 const footerServices = `<ul class="footer-links">${services.map((s) => `<li><a href="/services/#${s.id}">${esc(s.title)}</a></li>`).join('')}</ul>`;
 
-const contactBand = `<section class="section cta contact-band">
-  <div class="wrap band-grid">
+const visitBlock = `<section class="section visit">
+  <div class="wrap visit-grid">
     <div>
-      <p class="eyebrow">Get in touch</p>
-      <h2>Got something that needs doing?</h2>
-      <p>Ring us or call in during opening hours. We are happy to talk through what you have.</p>
-      <p class="band-phone">${phoneHtml}</p>
-      <p class="actions"><a class="btn btn-large" href="${esc(mapsUrl)}">Get directions</a><a class="btn btn-large btn-ghost" href="/contact/">Contact details</a></p>
-    </div>
-    <div class="band-card">
-      <h3>Find us</h3>
+      <h2>Visit or call us</h2>
+      <p class="big-phone">${phoneHtml}</p>
       <address>${esc(a.line1)}<br>${esc(a.area)}, ${esc(a.town)}<br>${esc(a.postcode)}</address>
-      <h3>Opening hours</h3>
       ${hoursTable}
+      <p class="actions"><a class="btn" href="${esc(mapsUrl)}">Get directions</a></p>
     </div>
+    <img src="/img/showroom.webp" alt="A display of fabric sofas and chairs with table lamps in the showroom" width="800" height="800" loading="lazy">
   </div>
 </section>`;
 
@@ -192,11 +174,9 @@ const data = {
   infoAddress: esc(`${a.line1}, ${a.area}, ${a.town}`),
   badgeClaim: claim('established'),
   servicesHome,
-  faq,
-  bento,
+  homeWork,
   footerServices,
-  contactBand,
-  openStatus,
+  visitBlock,
   phoneTel,
   phoneText,
   servicesFull,

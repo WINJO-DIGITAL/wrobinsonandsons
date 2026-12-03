@@ -6,28 +6,15 @@ path: /
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">Upholsterers in Fulwood, Preston</p>
-      <h1>Furniture that is worth <em>keeping</em>, made good again.</h1>
+      <h1>Upholsterers and furnishers in Preston</h1>
       <p class="lead">Re-upholstery, repairs, restoration and made-to-measure suites from {{tradingName}}, on Plungington Road.</p>
+      <p class="hero-phone">{{headerCall}}</p>
       <p class="actions">
-        <a class="btn btn-large" href="{{phoneTel}}"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg> Call {{phoneText}}</a>
+        <a class="btn btn-large" href="/contact/">Contact us</a>
         <a class="btn btn-quiet btn-large" href="/our-work/">See our work</a>
       </p>
-      <ul class="facts">
-        <li>Re-upholstery and repairs</li>
-        <li>Antique restoration</li>
-        <li>Made-to-measure suites</li>
-      </ul>
     </div>
-    <div class="hero-art">
-      <figure class="hero-figure">
-        <img class="arch" src="/img/red-velvet-armchair.webp" alt="Armchair in red velvet with a red and cream floral back and seat" width="800" height="800" fetchpriority="high">
-      </figure>
-      <div class="hero-card">
-        <p>Plungington Road, Fulwood</p>
-        {{openStatus}}
-      </div>
-    </div>
+    <img class="hero-photo" src="/img/red-velvet-armchair.webp" alt="Armchair in red velvet with a red and cream floral back and seat" width="800" height="800" fetchpriority="high">
   </div>
 </section>
 
@@ -35,51 +22,20 @@ path: /
   <div class="wrap"><ul>{{trust}}</ul></div>
 </section>
 
-<section class="section what">
-  <div class="wrap section-split">
-    <div class="sticky">
-      <p class="eyebrow">Our services</p>
-      <h2>What we do</h2>
-      <p>Every job is different, so we quote for each one. Ring us or call in and tell us what you have.</p>
-      <p><a class="btn btn-quiet" href="/services/">See everything we do <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-    </div>
-    <div>{{servicesHome}}</div>
-  </div>
-</section>
-
-<section class="section work">
+<section class="section">
   <div class="wrap">
-    <div class="section-head">
-      <div><p class="eyebrow">Recent work</p><h2>See some of our work</h2></div>
-      <p>Chairs, suites and antiques, from leather sofas to carved dining chairs.</p>
-    </div>
-    {{bento}}
-    <p class="more-link"><a href="/our-work/">See all our work <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    <h2>What we do</h2>
+    {{servicesHome}}
+    <p class="more-link"><a href="/services/">See everything we do</a></p>
   </div>
 </section>
 
-<section class="section steps-section">
+<section class="section section-tint">
   <div class="wrap">
-    <p class="eyebrow">Getting started</p>
-    <h2>Getting a quote is simple</h2>
-    <ol class="steps">
-      <li data-reveal><span class="step-n" aria-hidden="true">1</span><h3>Ring or call in</h3><p>Phone us on the number at the top of the page, or come in during opening hours. Tell us what needs doing.</p></li>
-      <li data-reveal><span class="step-n" aria-hidden="true">2</span><h3>Bring it along</h3><p>Bring the chair or piece to Plungington Road if you can. Otherwise we will talk it through on the phone.</p></li>
-      <li data-reveal><span class="step-n" aria-hidden="true">3</span><h3>We give you a quote</h3><p>We talk through what it needs and what it would cost.</p></li>
-    </ol>
-    <p><a class="btn" href="/contact/">Contact us <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    <h2>Our work</h2>
+    {{homeWork}}
+    <p class="more-link"><a href="/our-work/">See all our work</a></p>
   </div>
 </section>
 
-<section class="section faq">
-  <div class="wrap section-split">
-    <div>
-      <p class="eyebrow">Questions</p>
-      <h2>Before you come</h2>
-      <p>The basics, in case they save you a call.</p>
-    </div>
-    {{faq}}
-  </div>
-</section>
-
-{{contactBand}}
+{{visitBlock}}
