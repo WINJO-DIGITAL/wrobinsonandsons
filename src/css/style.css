@@ -285,3 +285,7 @@ address { font-style: normal; margin-bottom: 1em; }
 .review mark { background: linear-gradient(transparent 58%, #f3e2b4 58%); color: var(--burgundy); font-weight: 600; padding: 0 2px; }
 .review figcaption { font-size: .88rem; color: var(--ink-soft); font-weight: 600; border-top: 1px solid var(--line); padding-top: 12px; }
 .reviews-section .more-link { margin-top: 20px; }
+
+.tick-list { list-style: none; padding: 0; margin: 0 0 1.2em; }
+.tick-list li { position: relative; padding: 6px 0 6px 28px; }
+.tick-list li::before { content: ""; position: absolute; left: 4px; top: 13px; width: 7px; height: 12px; border: solid var(--gold); border-width: 0 3px 3px 0; transform: rotate(45deg); }
