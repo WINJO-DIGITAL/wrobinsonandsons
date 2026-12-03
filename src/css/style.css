@@ -425,3 +425,6 @@ address { font-style: normal; margin-bottom: 1em; }
 .bar-reveal .mobile-bar { transform: translateY(100%); visibility: hidden; }
 .bar-reveal.bar-shown .mobile-bar { transform: none; visibility: visible; }
 @media (min-width: 800px) { .bar-reveal .mobile-bar { display: none; } }
+
+/* Text links in the content: the underline runs under the whole link in gold; the link colour stays the same */
+main a:not(.btn):not(.gallery-link):not(.map-open):not(.svc-grid a):not(.nav a) { text-decoration-color: var(--gold); text-decoration-thickness: 3px; text-underline-offset: 6px; }
