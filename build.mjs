@@ -112,7 +112,7 @@ const galleryHtml = ['Chairs', 'Antiques', 'Leather Suites', 'Showroom', 'In the
 <ul class="gallery">${gallery
       .filter((i) => i.g === g)
       .map(
-        (i) => `<li><a class="gallery-link" href="/img/${i.f}.webp" data-caption="${esc(i.cap)}"><img src="/img/${i.f}.webp" alt="${altFor(i)}" srcset="/img/${i.f}-480.webp 480w, /img/${i.f}.webp 800w" sizes="(min-width: 800px) 33vw, 50vw" width="800" height="800" loading="lazy"><span class="gallery-cap">${esc(i.cap)}</span></a></li>`
+        (i) => `<li><a class="gallery-link" href="/img/${i.f}.webp" data-caption="${esc(i.cap)}"><img src="/img/${i.f}.webp" alt="${altFor(i)}" srcset="/img/${i.f}-480.webp 480w, /img/${i.f}.webp 800w" sizes="(min-width: 800px) 45vw, 100vw" width="800" height="800" loading="lazy"><span class="gallery-cap">${esc(i.cap)}</span></a></li>`
       )
       .join('')}</ul></section>`
   )

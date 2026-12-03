@@ -219,6 +219,11 @@ address { font-style: normal; margin-bottom: 1em; }
   .svc-grid p { margin: 0 12px 12px; font-size: .9rem; }
   .gallery-cap { padding: 8px 10px; font-size: .88rem; }
   .section { padding: 40px 0; }
+  /* Our Work on phones: one large photo per row, same shape, with a readable caption */
+  .gallery-groups .gallery { grid-template-columns: 1fr; gap: 28px; }
+  .gallery-groups .gallery-link { border-radius: 14px; }
+  .gallery-groups .gallery-link img { aspect-ratio: 4 / 3; }
+  .gallery-groups .gallery-cap { font-size: 1.15rem; padding: 14px 18px; color: var(--burgundy); font-family: var(--serif); }
 }
 .hours th { white-space: nowrap; }
 .site-footer .hours { max-width: none; }
