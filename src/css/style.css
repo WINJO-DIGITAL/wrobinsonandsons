@@ -383,3 +383,10 @@ address { font-style: normal; margin-bottom: 1em; }
 .delivery-photo img { border-radius: 0; box-shadow: none; }
 .delivery-lead { font-size: 1.25rem; margin: 0 0 .6em; color: #fff; opacity: .92; }
 .delivery-copy .actions { margin-top: 1.4em; }
+
+/* Home hero, phone: the photo fills the whole hero and the text sits over its lower fade (no empty panel) */
+@media (max-width: 799px) {
+  .hero.hero-craft { min-height: 700px; max-height: none; }
+  .hero-craft .hero-media { height: 100%; }
+  .hero-craft .hero-media::after { background: linear-gradient(180deg, rgb(90 1 9 / 0) 30%, rgb(90 1 9 / .72) 62%, #5a0109 92%); }
+}
