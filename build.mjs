@@ -186,11 +186,11 @@ const reviewsFull = `<section class="section reviews-section" id="reviews" aria-
 const howItWorks = `<section class="section how" aria-labelledby="how-h">
   <div class="wrap">
     <h2 id="how-h">How it works</h2>
-    <ol class="steps">
-      <li><h3>Ring or call in</h3><p>Phone ${phoneHtml}, or come and see us at ${esc(addressLine)}. We are open ${esc(cfg.hours.filter((h) => !h.closed).map((h) => `${h.days}, ${h.open} to ${h.close}`).join('; '))}.</p></li>
-      <li><h3>Tell us what you need</h3><p>Re-upholstery, a repair, a new suite, a bed or fitted carpets. Tell us what you have in mind.</p></li>
-      <li><h3>Choose your finish</h3><p>We talk it through with you and help you choose the right fabric or leather for the job.</p></li>
-    </ol>
+    <ul class="how-list">
+      <li>Ring us or come in</li>
+      <li>Tell us what you need</li>
+      <li>We help you choose the finish</li>
+    </ul>
   </div>
 </section>`;
 const visitBlock = `<section class="section visit">
