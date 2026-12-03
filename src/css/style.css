@@ -308,3 +308,13 @@ address { font-style: normal; margin-bottom: 1em; }
 .svc-grid.svc-track:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
 .swipe-hint { margin: 4px 0 0; font-size: 1.05rem; color: var(--ink-soft); }
 @media (min-width: 800px) { .svc-grid.svc-track > li { flex-basis: 380px; } .swipe-hint { display: none; } }
+
+/* Contact block: details on the left, map on the right (stacked on phones), like the Boonma layout. */
+.visit-grid { align-items: stretch; }
+.visit-map { position: relative; }
+.visit-map .map-frame { aspect-ratio: 4 / 3; height: 100%; min-height: 320px; border-radius: 14px; box-shadow: 0 10px 28px rgb(60 6 16 / .12); }
+@media (max-width: 799px) { .visit-map .map-frame { min-height: 0; aspect-ratio: 4 / 3; } }
+.map-open { position: absolute; top: 14px; left: 14px; z-index: 2; display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; background: var(--white); color: var(--burgundy); border-radius: 999px; box-shadow: 0 4px 14px rgb(0 0 0 / .18); font-weight: 700; text-decoration: none; }
+.map-open:hover, .map-open:focus-visible { background: var(--burgundy); color: var(--white); }
+.map-block .map-frame { aspect-ratio: 16 / 9; border-radius: 14px; box-shadow: 0 10px 28px rgb(60 6 16 / .12); }
+@media (max-width: 599px) { .map-block .map-frame { aspect-ratio: 4 / 3; } }

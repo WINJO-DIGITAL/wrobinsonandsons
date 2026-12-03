@@ -147,14 +147,12 @@ const homeWork = `<ul class="gallery">${homeWorkFiles
 const footerServices = `<ul class="footer-links">${services.map((s) => `<li><a href="/services/#${s.id}">${esc(s.title)}</a></li>`).join('')}</ul>`;
 
 const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(`${cfg.tradingName}, ${addressLine}`)}&z=16&hl=en&output=embed`;
-const mapBlock = `<section class="map-block" aria-labelledby="map-h">
-  <div class="wrap">
-    <h2 id="map-h">Find us on the map</h2>
-    <div class="map-frame">
+const mapFrame = `<div class="map-frame">
       <iframe src="${esc(mapEmbed)}" title="Map showing W. Robinson &amp; Son, ${esc(addressLine)}" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-    </div>
-    <p class="map-actions"><a class="btn" href="${esc(mapsUrl)}">Open in Google Maps</a><span class="map-address">${esc(a.line1)}, ${esc(a.area)}, ${esc(a.town)}, ${esc(a.postcode)}</span></p>
-  </div>
+      <a class="map-open" href="${esc(mapsUrl)}">Open in Google Maps</a>
+    </div>`;
+const mapBlock = `<section class="map-block" aria-label="Map">
+  <div class="wrap">${mapFrame}</div>
 </section>`;
 
 // Customer reviews: wording is exactly as written on Cylex. Only the excerpts change, and the strongest phrases are highlighted.
@@ -195,14 +193,14 @@ const howItWorks = `<section class="section how" aria-labelledby="how-h">
 </section>`;
 const visitBlock = `<section class="section visit">
   <div class="wrap visit-grid">
-    <div>
+    <div class="visit-details">
       <h2>Visit or call us</h2>
       <p class="big-phone">${phoneHtml}</p>
       <address>${esc(a.line1)}<br>${esc(a.area)}, ${esc(a.town)}<br>${esc(a.postcode)}</address>
       ${hoursTable}
       <p class="actions"><a class="btn" href="${esc(mapsUrl)}">Get directions</a></p>
     </div>
-    <img src="/img/showroom.webp" alt="A display of fabric sofas and chairs with table lamps in the showroom" width="800" height="800" loading="lazy">
+    <div class="visit-map">${mapFrame}</div>
   </div>
 </section>`;
 
