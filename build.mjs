@@ -67,14 +67,14 @@ const services = [
   { id: 'repairs', title: 'Repairs and re-springing', text: 'Sagging seats, broken springs and worn frames put right, so a good piece of furniture lasts longer.', photo: 'chair-stripped-to-frame', alt: 'Wooden-framed armchair stripped back to the frame, with upholstery tools on the floor' },
   { id: 'foam', title: 'New foam cushion interiors', text: 'Replacement foam for cushions that have lost their shape.', photo: 'leather-three-seater', alt: 'Brown leather three-seater sofa' },
   { id: 'antiques', title: 'Antique restoration', text: 'Careful re-covering and repair of older and antique chairs and furniture.', photo: 'antique-chair-striped-seat', alt: 'Dark wooden antique chair with a carved back and a striped green, red and gold seat' },
-  { id: 'chairs', title: 'Chairs, stools and headboards', text: 'Single chairs, fireside chairs, dining chairs, stools and headboards, re-covered to look like new.', photo: 'red-velvet-armchair', alt: 'The W. Robinson & Son van, upholsterers and furnishers in Preston' },
+  { id: 'chairs', title: 'Chairs, stools and headboards', text: 'Single chairs, fireside chairs, dining chairs, stools and headboards, re-covered to look like new.', photo: 'red-velvet-armchair', alt: 'Armchair in red velvet with a red and cream floral back and seat' },
   { id: 'furniture', title: 'Furniture, beds and fitted carpets', text: 'Furniture including Bridgecraft, Sealy beds and fitted carpets, from our showroom on Plungington Road.', photo: 'showroom', alt: 'A display of fabric sofas and chairs with table lamps' }
 ];
 const arrow = '<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>';
 const servicesHome = `<ul class="svc-grid">${services
   .map(
     (s) => `<li><a href="/services/#${s.id}">
-  <img src="/img/${s.photo}.webp" alt="${esc(s.alt)}" width="800" height="800" loading="lazy">
+  <img src="/img/${s.photo}.webp" srcset="/img/${s.photo}-480.webp 480w, /img/${s.photo}.webp 800w" sizes="(min-width: 800px) 33vw, 50vw" alt="${esc(s.alt)}" width="800" height="800" loading="lazy">
   <h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>
 </a></li>`
   )
@@ -84,14 +84,14 @@ const servicesFull = services
   .map((s) => {
     const extra = s.id === 'chairs' && parker ? `<p class="extra">${parker}</p>` : '';
     return `<article class="service" id="${s.id}">
-  <div class="service-media"><img src="/img/${s.photo}.webp" alt="${esc(s.alt)}" width="800" height="800" loading="lazy"></div>
+  <div class="service-media"><img src="/img/${s.photo}.webp" srcset="/img/${s.photo}-480.webp 480w, /img/${s.photo}.webp 800w" sizes="(min-width: 800px) 33vw, 50vw" alt="${esc(s.alt)}" width="800" height="800" loading="lazy"></div>
   <div class="service-copy"><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p>${extra}<p><a class="btn btn-quiet" href="/contact/">Contact us about this ${arrow}</a></p></div>
 </article>`;
   })
   .join('\n');
 
 const gallery = [
-  { g: 'Chairs', f: 'red-velvet-armchair', alt: 'The W. Robinson & Son van, upholsterers and furnishers in Preston', cap: 'Armchair in red velvet with a floral back' },
+  { g: 'Chairs', f: 'red-velvet-armchair', alt: 'Armchair in red velvet with a red and cream floral back and seat', cap: 'Armchair in red velvet with a floral back' },
   { g: 'Chairs', f: 'grey-floral-armchair', alt: 'Grey armchair with a floral back and seat and a diamond-pattern cushion', cap: 'Grey armchair with a floral back and seat' },
   { g: 'Antiques', f: 'antique-chair-striped-seat', alt: 'Dark wooden antique chair with a carved back and a striped green, red and gold seat', cap: 'Antique chair with a striped silk-effect seat and brass studs' },
   { g: 'Leather suites', f: 'leather-three-seater', alt: 'Brown leather three-seater sofa', cap: 'Brown leather three-seater sofa' },
@@ -99,6 +99,7 @@ const gallery = [
   { g: 'Showroom', f: 'showroom', alt: 'A display of fabric sofas and chairs with table lamps', cap: 'Our showroom on Plungington Road' },
   { g: 'In the workshop', f: 'chair-stripped-to-frame', alt: 'Wooden-framed armchair stripped back to the frame, with a staple gun, hammer and scissors on the floor', cap: 'A chair stripped back to the frame, ready to be rebuilt' }
 ];
+const altFor = (i) => (i.alt.trim().toLowerCase() === i.cap.trim().toLowerCase() ? '' : esc(i.alt));
 const slug = (g) => g.replace(/\W+/g, '-').toLowerCase();
 const galleryHtml = ['Chairs', 'Antiques', 'Leather suites', 'Showroom', 'In the workshop']
   .map(
@@ -107,7 +108,7 @@ const galleryHtml = ['Chairs', 'Antiques', 'Leather suites', 'Showroom', 'In the
 <ul class="gallery">${gallery
       .filter((i) => i.g === g)
       .map(
-        (i) => `<li><a class="gallery-link" href="/img/${i.f}.webp" data-caption="${esc(i.cap)}"><img src="/img/${i.f}.webp" alt="${esc(i.alt)}" width="800" height="800" loading="lazy"><span class="gallery-cap">${esc(i.cap)}</span></a></li>`
+        (i) => `<li><a class="gallery-link" href="/img/${i.f}.webp" data-caption="${esc(i.cap)}"><img src="/img/${i.f}.webp" alt="${altFor(i)}" srcset="/img/${i.f}-480.webp 480w, /img/${i.f}.webp 800w" sizes="(min-width: 800px) 33vw, 50vw" width="800" height="800" loading="lazy"><span class="gallery-cap">${esc(i.cap)}</span></a></li>`
       )
       .join('')}</ul></section>`
   )
@@ -139,7 +140,7 @@ const homeWorkFiles = ['red-velvet-armchair', 'antique-chair-striped-seat', 'lea
 const homeWork = `<ul class="gallery">${homeWorkFiles
   .map((f) => gallery.find((g) => g.f === f))
   .map(
-    (i) => `<li><a class="gallery-link" href="/img/${i.f}.webp" data-caption="${esc(i.cap)}"><img src="/img/${i.f}.webp" alt="${esc(i.alt)}" width="800" height="800" loading="lazy"><span class="gallery-cap">${esc(i.cap)}</span></a></li>`
+    (i) => `<li><a class="gallery-link" href="/img/${i.f}.webp" data-caption="${esc(i.cap)}"><img src="/img/${i.f}.webp" alt="${altFor(i)}" srcset="/img/${i.f}-480.webp 480w, /img/${i.f}.webp 800w" sizes="(min-width: 800px) 33vw, 50vw" width="800" height="800" loading="lazy"><span class="gallery-cap">${esc(i.cap)}</span></a></li>`
   )
   .join('')}</ul>`;
 
@@ -172,7 +173,7 @@ const reviewsHome = `<section class="section reviews-section" aria-labelledby="r
   <div class="wrap">
     <h2 id="rev-h">What our customers say</h2>
     <div class="review-grid">${reviewItems.slice(0, 3).map(reviewCard).join('')}</div>
-    <p class="more-link"><a href="/about/#reviews">Read more</a></p>
+    <p class="more-link"><a href="/about/#reviews">Read all our reviews</a></p>
   </div>
 </section>`;
 const reviewsFull = `<section class="section reviews-section" id="reviews" aria-labelledby="rev-f">
@@ -276,12 +277,12 @@ for (const file of readdirSync(join(src, 'pages')).sort()) {
     path === '/' && production && hasAll
       ? `<script type="application/ld+json">${JSON.stringify({
           '@context': 'https://schema.org',
-          '@type': 'LocalBusiness',
+          '@type': ['LocalBusiness', 'FurnitureStore'],
           name: cfg.tradingName,
           url: base,
-          telephone: phones,
+          telephone: phones.map(toTel),
           ...(cfg.email ? { email: cfg.email } : {}),
-          image: base + '/img/red-velvet-armchair.webp',
+          image: base + '/img/van-hero.webp',
           address: { '@type': 'PostalAddress', streetAddress: a.line1, addressLocality: a.town, addressRegion: 'Lancashire', postalCode: a.postcode, addressCountry: 'GB' },
           openingHoursSpecification: cfg.hours.filter((h) => !h.closed).map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: h.open, closes: h.close }))
         })}</script>`
