@@ -71,10 +71,10 @@ const services = [
   { id: 'furniture', title: 'Furniture, beds and fitted carpets', text: 'Furniture including Bridgecraft, Sealy beds and fitted carpets, from our showroom on Plungington Road.', photo: 'showroom', alt: 'A display of fabric sofas and chairs with table lamps' }
 ];
 const arrow = '<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>';
-const servicesHome = `<ul class="svc-grid">${services
+const servicesHome = `<ul class="svc-grid svc-track" tabindex="0" aria-label="What we do, swipe sideways to see more">${services
   .map(
     (s) => `<li><a href="/services/#${s.id}">
-  <img src="/img/${s.photo}.webp" srcset="/img/${s.photo}-480.webp 480w, /img/${s.photo}.webp 800w" sizes="(min-width: 800px) 33vw, 50vw" alt="${esc(s.alt)}" width="800" height="800" loading="lazy">
+  <img src="/img/${s.photo}.webp" srcset="/img/${s.photo}-480.webp 480w, /img/${s.photo}.webp 800w" sizes="(min-width: 800px) 380px, 80vw" alt="${esc(s.alt)}" width="800" height="800" loading="lazy">
   <h3>${esc(s.title)}</h3>
 </a></li>`
   )
