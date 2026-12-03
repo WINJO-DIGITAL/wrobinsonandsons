@@ -162,12 +162,12 @@ const mapBlock = `<section class="map-block" aria-label="Map">
   <div class="wrap">${mapFrame}</div>
 </section>`;
 
-// Customer reviews: wording is exactly as written on Cylex. Only the excerpts change, and the strongest phrases are highlighted.
+// Customer reviews: wording is exactly as written on Cylex. Only the excerpts change.
 const reviewItems = [
-  { q: '…was immediately <mark>polite and professional</mark>.', who: 'Customer review on Cylex' },
-  { q: 'He was <mark>patient</mark> in advising my disabled friend of the best height and features of the chair and sofa she was choosing.', who: 'Customer review on Cylex' },
+  { q: '…was immediately polite and professional.', who: 'Customer review on Cylex' },
+  { q: 'He was patient in advising my disabled friend of the best height and features of the chair and sofa she was choosing.', who: 'Customer review on Cylex' },
   { q: 'He even visited her new retirement home, with a display sofa, to ensure it could fit through the doors and look right in her room.', who: 'Customer review on Cylex' },
-  { q: 'The quality, price of the furniture and <mark>personal service</mark> are <mark>second to none</mark>.', who: 'Customer review on Cylex' }
+  { q: 'The quality, price of the furniture and personal service are second to none.', who: 'Customer review on Cylex' }
 ];
 const reviewCard = (r) => `<figure class="review">
   <div class="stars" role="img" aria-label="Rated 5 out of 5">★★★★★</div>
