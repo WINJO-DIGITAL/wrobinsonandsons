@@ -152,6 +152,24 @@ All eight items below were supplied with this brief. The assumption that they ar
   3. Use plain text in the site header as a safe fallback.
 - The painted "Est." date is **not** to be copied into any logo until F-06 and F-07 are settled.
 
+#### Draft redrawn wordmark (for owner approval)
+
+A first draft now exists in `docs/assets/logo/`:
+
+| File | Use |
+|---|---|
+| `wrobinson-logo-colour.svg` | Main version: charcoal name, burgundy rule and subtitle |
+| `wrobinson-logo-mono-black.svg` | One-colour print, stamps, invoices |
+| `wrobinson-logo-reversed.svg` | White on dark backgrounds |
+| `wrobinson-logo-colour-preview.png` | Quick look for the owner on a phone |
+
+- **Basis:** the van's two-line lettering ("W. ROBINSON & SON" over "FURNISHERS & UPHOLSTERERS"). Letters are outlined paths, so the files need no fonts installed.
+- **Typeface:** Liberation Sans Bold, a free typeface similar to the van's bold sans-serif. **It is a close match, not a copy.** The van's exact lettering and letter shapes cannot be checked from a 200-pixel photo.
+- **Colours are guesses** (charcoal `#1F2326`, burgundy `#7A1F2B`) taken from the van's dark lettering and maroon stripe. Confirm with the owner.
+- **No "Est." date** is included (F-06, F-07).
+- **Smallest size:** keep the full lockup at 240 pixels wide or more. Below that the subtitle is unreadable, so use the top line only.
+- **Status:** draft. Not for use until the owner approves it, or supplies original artwork that replaces it.
+
 ---
 
 ## 4. Competitor audit
