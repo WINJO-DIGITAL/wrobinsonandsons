@@ -1,0 +1,14 @@
+{
+  "name": "wrobinsonandsons",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Website for W. Robinson & Son, furnishers and upholsterers, Preston",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node build.mjs",
+    "build:production": "node build.mjs --production",
+    "dev": "node build.mjs && node serve.mjs",
+    "test": "node build.mjs && node --test"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "tradingName": "W. Robinson & Son",
+  "legalName": null,
+  "descriptor": "Furnishers & Upholsterers",
+  "address": { "line1": "243 Plungington Road", "area": "Fulwood", "town": "Preston", "postcode": "PR2 3PQ" },
+  "phone": null,
+  "phoneCandidates": ["01772 715598", "01772 719598"],
+  "mobile": null,
+  "afterHours": null,
+  "showAfterHours": false,
+  "email": null,
+  "hours": [
+    { "days": "Monday to Friday", "open": "08:30", "close": "16:30" },
+    { "days": "Saturday and Sunday", "closed": true }
+  ],
+  "responseTime": null,
+  "retention": null,
+  "siteUrl": null,
+  "turnstileSiteKey": null,
+  "needs": [
+    "Re-upholster a chair",
+    "Re-upholster a sofa or suite",
+    "Repair or re-spring",
+    "New cushion foam",
+    "Antique restoration",
+    "New made-to-measure suite",
+    "Something else"
+  ],
+  "claims": {
+    "freeEstimates": { "text": "Free estimates and deliveries", "confirmed": false },
+    "established": { "text": "Established", "value": null, "confirmed": false },
+    "payments": { "text": "We accept", "value": null, "confirmed": false },
+    "deliveryArea": { "text": "We deliver to", "value": null, "confirmed": false },
+    "parkerKnoll": { "text": "Parker Knoll chairs", "confirmed": false }
+  },
+  "confirmed": {
+    "name": false,
+    "address": false,
+    "hours": false,
+    "phone": false,
+    "email": false,
+    "services": false,
+    "photos": false,
+    "logo": false
+  },
+  "_notes": {
+    "phone": "Brief fact F-11 vs F-12: the van reads 01772 715598, Yell lists 01772 719598. Do not set until the owner confirms.",
+    "confirmed": "Set each flag to true only when the owner has signed off that item (brief section 8.1)."
+  }
+}
