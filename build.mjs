@@ -75,7 +75,6 @@ const services = [
   { id: 'chairs', title: 'Chairs, Stools and Headboards', text: 'Single chairs, fireside chairs, dining chairs, stools and headboards, re-covered to look like new.', photo: 'red-velvet-armchair', alt: 'Armchair in red velvet with a red and cream floral back and seat' },
   { id: 'furniture', title: 'Furniture, Beds and Fitted Carpets', text: 'Furniture including Bridgecraft, Sealy beds and fitted carpets, from our showroom on Plungington Road.', photo: 'showroom', alt: 'A display of fabric sofas and chairs with table lamps' }
 ];
-const arrow = '<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>';
 const servicesHome = `<ul class="svc-grid svc-track" tabindex="0" aria-label="What We Do, swipe sideways to see more">${services
   .map(
     (s) => `<li><a href="/services/#${s.id}">
@@ -90,7 +89,7 @@ const servicesFull = services
     const extra = s.id === 'chairs' && parker ? `<p class="extra">${parker}</p>` : '';
     return `<article class="service" id="${s.id}">
   <div class="service-media"><img src="/img/${s.photo}.webp" srcset="/img/${s.photo}-480.webp 480w, /img/${s.photo}.webp 800w" sizes="(min-width: 800px) 33vw, 50vw" alt="${esc(s.alt)}" width="800" height="800" loading="lazy"></div>
-  <div class="service-copy"><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p>${extra}<p><a class="btn btn-quiet" href="/contact/">Contact Us About This ${arrow}</a></p></div>
+  <div class="service-copy"><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p>${extra}</div>
 </article>`;
   })
   .join('\n');
