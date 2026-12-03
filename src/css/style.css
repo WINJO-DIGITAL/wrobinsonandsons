@@ -227,3 +227,11 @@ address { font-style: normal; margin-bottom: 1em; }
 .hero-phone .amp { display: none; }
 .hero-phone .call { display: table; margin-bottom: 6px; }
 @media (min-width: 800px) { .svc-grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* van photo melts into the crimson hero: no box, edges feathered into the same colour */
+.hero { background: radial-gradient(90% 120% at 72% 50%, #740a1c 0%, #5c0614 60%, #4b0510 100%); overflow: hidden; }
+.hero-photo { border-radius: 0; box-shadow: none; filter: saturate(1.03);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 90%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 9%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 90%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 9%, #000 88%, transparent 100%); mask-composite: intersect; }
+@media (min-width: 800px) { .hero-grid { grid-template-columns: 5fr 7fr; } .hero-photo { width: 118%; max-width: none; margin-left: -9%; } }
+@media (max-width: 799px) { .hero-grid { gap: 0; } .hero-photo { width: 112%; max-width: none; margin: -6px 0 -18px -6%; } }
