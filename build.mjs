@@ -138,12 +138,19 @@ const payments = claim('payments');
 const phoneTel = phones.length ? `tel:${toTel(phones[0])}` : '#';
 const phoneText = phones.length ? esc(phones[0]) : tbc('Phone to confirm');
 const homeWorkFiles = ['red-velvet-armchair', 'antique-chair-striped-seat', 'leather-three-seater', 'grey-floral-armchair', 'leather-armchair', 'chair-stripped-to-frame'];
-const homeWork = `<ul class="gallery">${homeWorkFiles
+const homeWork = `<div class="work-carousel" data-carousel>
+<ul class="gallery work-track" tabindex="0" aria-label="Our work, swipe sideways to see more photos">${homeWorkFiles
   .map((f) => gallery.find((g) => g.f === f))
   .map(
     (i) => `<li><a class="gallery-link" href="/img/${i.f}.webp" data-caption="${esc(i.cap)}"><img src="/img/${i.f}.webp" alt="${altFor(i)}" srcset="/img/${i.f}-480.webp 480w, /img/${i.f}.webp 800w" sizes="(min-width: 800px) 33vw, 50vw" width="800" height="800" loading="lazy"><span class="gallery-cap">${esc(i.cap)}</span></a></li>`
   )
-  .join('')}</ul>`;
+  .join('')}</ul>
+<div class="work-nav" hidden>
+  <button type="button" class="work-prev" aria-label="Previous photo">&lsaquo;</button>
+  <div class="work-dots" aria-hidden="true"></div>
+  <button type="button" class="work-next" aria-label="Next photo">&rsaquo;</button>
+</div>
+</div>`;
 
 const footerServices = `<ul class="footer-links">${services.map((s) => `<li><a href="/services/#${s.id}">${esc(s.title)}</a></li>`).join('')}</ul>`;
 
