@@ -11,14 +11,17 @@ const dist = join(root, 'dist');
 // Production = an explicit --production flag, or a Vercel production deployment. Previews stay in draft.
 const production = process.argv.includes('--production') || process.env.VERCEL_ENV === 'production';
 const cfg = JSON.parse(readFileSync(join(root, 'site.config.json'), 'utf8'));
+const phoneOnly = cfg.contactForm === false; // no online form: phone and visit only
 
 // ---------- launch gate (brief section 8.6) ----------
 if (production) {
   const problems = [];
   for (const [key, ok] of Object.entries(cfg.confirmed)) {
+    if (phoneOnly && key === 'email') continue;
     if (!ok) problems.push(`confirmed.${key} is not true (owner has not signed this off)`);
   }
-  for (const key of ['legalName', 'phone', 'email', 'responseTime', 'retention', 'siteUrl', 'turnstileSiteKey']) {
+  const required = phoneOnly ? ['phone'] : ['legalName', 'phone', 'email', 'responseTime', 'retention', 'siteUrl', 'turnstileSiteKey'];
+  for (const key of required) {
     if (!cfg[key]) problems.push(`${key} is not set in site.config.json`);
   }
   if (problems.length) {
@@ -81,7 +84,7 @@ const servicesFull = services
     const extra = s.id === 'chairs' && parker ? `<p class="extra">${parker}</p>` : '';
     return `<article class="service" id="${s.id}" data-reveal>
   <div class="service-media"><img src="/img/${s.photo}.webp" alt="${esc(s.alt)}" width="800" height="800" loading="lazy"></div>
-  <div class="service-copy"><p class="service-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</p><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p>${extra}<p><a class="btn btn-quiet" href="/contact/">Ask about this ${arrow}</a></p></div>
+  <div class="service-copy"><p class="service-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</p><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p>${extra}<p><a class="btn btn-quiet" href="/contact/">Contact us about this ${arrow}</a></p></div>
 </article>`;
   })
   .join('\n');
@@ -180,7 +183,7 @@ const navItems = [
   ['/services/', 'What we do'],
   ['/our-work/', 'Our work'],
   ['/about/', 'About us'],
-  ['/contact/', 'Get a quote']
+  ['/contact/', 'Contact us']
 ];
 const layout = read(join(src, 'layout.html'));
 

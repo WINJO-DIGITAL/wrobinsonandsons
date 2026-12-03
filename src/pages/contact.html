@@ -1,95 +1,31 @@
 ---
-title: Get a quote | W. Robinson & Son, Preston upholsterers
-description: Ask W. Robinson & Son for a quote. Tell us what you need doing and send a photo if you can.
+title: Contact us | W. Robinson & Son, Preston upholsterers
+description: Ring W. Robinson & Son or call in at 243 Plungington Road, Fulwood, Preston. Opening hours and directions.
 path: /contact/
 ---
 <section class="page-head">
   <div class="wrap">
     <p class="eyebrow">Contact</p>
-    <h1>Get a quote</h1>
-    <p class="lead">Tell us what you have and send a photo if you can. We will come back to you {{responseTime}}.</p>
+    <h1>Contact us</h1>
+    <p class="lead">The quickest way to reach us is to ring or call in during opening hours.</p>
   </div>
 </section>
 <section class="section">
   <div class="wrap contact-grid">
-    <div>
-      <div id="form-status" role="status" aria-live="polite" tabindex="-1" class="status" hidden></div>
-      <div class="form-card"><form id="quote-form" action="/api/contact" method="post" novalidate>
-        <div id="error-summary" class="error-summary" role="alert" tabindex="-1" hidden></div>
-
-        <div class="field">
-          <label for="name">Your name</label>
-          <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
-          <p class="error" id="name-error" hidden></p>
-        </div>
-
-        <fieldset class="field">
-          <legend>How can we reach you? <span class="hint">Give a phone number, an email address, or both.</span></legend>
-          <div class="field">
-            <label for="phone">Phone</label>
-            <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" inputmode="tel">
-            <p class="error" id="phone-error" hidden></p>
-          </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" maxlength="200">
-            <p class="error" id="email-error" hidden></p>
-          </div>
-        </fieldset>
-
-        <div class="field">
-          <label for="need">What do you need doing?</label>
-          <select id="need" name="need" required>
-            <option value="">Please choose</option>
-            {{needsOptions}}
-          </select>
-          <p class="error" id="need-error" hidden></p>
-        </div>
-
-        <div class="field">
-          <label for="message">Tell us more <span class="hint">(optional)</span></label>
-          <textarea id="message" name="message" rows="5" maxlength="1500"></textarea>
-          <p class="hint"><span id="message-count">0</span> of 1,500 characters</p>
-        </div>
-
-        <div class="field" id="photo-field" hidden>
-          <label for="photos">Add photos <span class="hint">(optional, up to 3)</span></label>
-          <input id="photos" name="photos" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple>
-          <p class="hint">JPG, PNG, WebP or HEIC, up to 5 MB each.</p>
-          <ul id="photo-list" class="photo-list"></ul>
-          <p class="error" id="photos-error" hidden></p>
-        </div>
-        <noscript><p class="hint">To send photos, please {{emailFallback}}.</p></noscript>
-
-        <div class="hp" aria-hidden="true">
-          <label for="website_url">Leave this empty</label>
-          <input id="website_url" name="website_url" type="text" tabindex="-1" autocomplete="off">
-        </div>
-
-        <div class="field consent">
-          <input id="consent" name="consent" type="checkbox" value="yes" required>
-          <label for="consent">I agree to {{tradingName}} using the details I have entered to reply to my enquiry. I understand my details will be kept for {{retention}} and I can ask for them to be deleted at any time. See our <a href="/privacy/">privacy notice</a>.</label>
-          <p class="error" id="consent-error" hidden></p>
-        </div>
-
-        {{turnstile}}
-        <p class="error" id="turnstile-error" hidden></p>
-
-        <button class="btn btn-large" type="submit" id="submit-btn">Send enquiry</button>
-      </form></div>
+    <div class="form-card">
+      <h2>Ring us</h2>
+      <p class="big">{{headerCall}}</p>
+      <p>Tell us what you have and what needs doing. We will talk through what it would take and what it would cost.</p>
+      <h2>Call in</h2>
+      <p>Come to us at {{addressLine}} during opening hours.</p>
+      <p><a class="btn" href="{{mapsUrl}}">Get directions</a></p>
     </div>
-
-    <aside class="details card" aria-label="Contact details">
-      <h2>Prefer to call?</h2>
-      <p class="big">{{phone}}</p>
+    <aside class="details card" aria-label="Opening hours and address">
       <h2>Visit us</h2>
       <address>{{addressBlock}}</address>
-      <p><a href="{{mapsUrl}}">Get directions</a></p>
       <h2>Opening hours</h2>
       {{hoursTable}}
       {{payments}}
     </aside>
   </div>
 </section>
-{{turnstileScript}}
-<script src="/js/contact.js" defer></script>
