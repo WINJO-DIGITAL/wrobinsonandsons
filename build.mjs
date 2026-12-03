@@ -205,6 +205,20 @@ const visitBlock = `<section class="section visit">
   </div>
 </section>`;
 
+const deliveryBlock = `<section class="section delivery" aria-labelledby="delivery-h">
+  <div class="wrap delivery-grid">
+    <div class="delivery-copy">
+      <h2 id="delivery-h">Delivery</h2>
+      <p class="big-phone">${phoneHtml}</p>
+      ${claim('deliveryArea') ? `<p class="delivery-area">${claim('deliveryArea')}</p>` : ''}
+      <p class="actions"><a class="btn btn-quiet" href="/contact/">Contact Us</a></p>
+    </div>
+    <figure class="delivery-photo">
+      <img src="/img/van-delivery.webp" srcset="/img/van-delivery-640.webp 640w, /img/van-delivery-960.webp 960w, /img/van-delivery.webp 1448w" sizes="(min-width: 800px) 50vw, 100vw" alt="The W. Robinson & Son delivery van, white with burgundy panels and gold lettering" width="1448" height="1086" loading="lazy">
+    </figure>
+  </div>
+</section>`;
+
 // ---------- data available to templates ----------
 const data = {
   tradingName: esc(cfg.tradingName),
@@ -224,6 +238,7 @@ const data = {
   homeWork,
   footerServices,
   visitBlock,
+  deliveryBlock,
   howItWorks,
   mapBlock,
   reviewsHome,

@@ -360,3 +360,10 @@ address { font-style: normal; margin-bottom: 1em; }
 .contact-grid > * { min-width: 0; }
 .details .hours th { white-space: normal; padding-right: 12px; }
 .details .hours td { white-space: nowrap; }
+
+/* Delivery section (home) */
+.delivery-grid { display: grid; gap: 28px; align-items: center; }
+.delivery-photo { margin: 0; }
+.delivery-photo img { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgb(60 6 16 / .12); }
+.delivery-area { font-size: 1.15rem; margin: 0 0 1em; }
+@media (min-width: 800px) { .delivery-grid { grid-template-columns: 1fr 1.1fr; gap: 56px; } }
