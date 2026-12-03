@@ -100,14 +100,6 @@ p { margin: 0 0 1em; }
 .more-link a { text-decoration: none; }
 
 /* services on the home page */
-.svc-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
-.svc-grid a { display: block; height: 100%; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; text-decoration: none; color: inherit; }
-.svc-grid a { border-top: 4px solid var(--burgundy); }
-.svc-grid a:hover { border-color: var(--burgundy); box-shadow: 0 10px 24px rgb(80 8 23 / .18); }
-.svc-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.svc-grid h3 { margin: 14px 16px 6px; }
-.svc-grid p { margin: 0 16px 16px; color: var(--ink-soft); font-size: .96rem; }
-.svc-grid a:hover h3 { color: var(--burgundy); }
 
 /* visit or call us */
 .visit-grid { display: grid; gap: 32px; align-items: center; }
@@ -220,9 +212,7 @@ address { font-style: normal; margin-bottom: 1em; }
 
 /* phones: two-up grids so pages are not endless single columns */
 @media (max-width: 599px) {
-  .svc-grid, .gallery, .section-tint .gallery { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .svc-grid h3 { margin: 10px 12px 4px; font-size: 1rem; }
-  .svc-grid p { margin: 0 12px 12px; font-size: .9rem; }
+  .gallery, .section-tint .gallery { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .gallery-cap { padding: 8px 10px; font-size: .88rem; }
   .section { padding: 40px 0; }
   /* Our Work on phones: pairs side by side, a lone photo goes full width, captions stay readable */
@@ -257,7 +247,6 @@ address { font-style: normal; margin-bottom: 1em; }
 .call { white-space: nowrap; }
 .hero-phone .amp { display: none; }
 .hero-phone .call { display: table; margin-bottom: 6px; }
-@media (min-width: 800px) { .svc-grid { grid-template-columns: repeat(3, 1fr); } }
 
 /* van photo melts into the crimson hero: no box, edges feathered into the same colour */
 .hero { background: radial-gradient(90% 120% at 72% 50%, #740a1c 0%, #5c0614 60%, #4b0510 100%); overflow: hidden; }
@@ -345,22 +334,14 @@ address { font-style: normal; margin-bottom: 1em; }
 .how-d { margin: 4px 0 0; color: var(--ink-soft); }
 .hero-phone .call { display: inline-block; padding: 8px 0 6px; min-height: 44px; }
 
-/* Home "What we do": a large swipe row. Plain scroll-snap, no script, so it works on every phone. */
-.svc-grid.svc-track { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scroll-padding-inline: 0; padding: 4px 2px 18px; margin: 0 -2px; grid-template-columns: none; }
-.svc-grid.svc-track > li { flex: 0 0 80vw; max-width: 380px; scroll-snap-align: start; }
-/* Home What We Do cards: square photo, then a serif title with a short gold rule on the cream page (no box, no colour blend) */
-.svc-grid.svc-track { align-items: flex-start; }
-.svc-grid.svc-track a { position: relative; display: block; height: auto; background: none; border: 0; border-radius: 0; overflow: visible; }
-.svc-grid.svc-track img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; }
-.svc-grid.svc-track h3 { margin: 14px 2px 0; color: var(--burgundy); font-family: var(--serif); font-size: 1.45rem; line-height: 1.2; }
-.svc-grid.svc-track h3::before { content: ""; display: block; width: 44px; height: 3px; background: var(--gold); margin-bottom: 10px; }
-.svc-grid.svc-track a:hover h3 { color: var(--band); }
-.svc-grid.svc-track:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
-.swipe-hint { margin: 6px 0 0; color: var(--ink-soft); opacity: .55; line-height: 0; }
-.swipe-hint svg { display: block; }
-@media (prefers-reduced-motion: no-preference) { .swipe-hint svg { animation: swipe-nudge 2.4s ease-in-out infinite; } }
-@keyframes swipe-nudge { 0%, 70%, 100% { transform: translateX(0); } 35% { transform: translateX(4px); } }
-@media (min-width: 800px) { .svc-grid.svc-track > li { flex-basis: 380px; } .swipe-hint { display: none; } }
+/* Home "What We Do": plain list with a line icon per service. Each row is a full-width tap target. */
+.svc-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); max-width: 760px; }
+.svc-list li { border-bottom: 1px solid var(--line); }
+.svc-list a { display: flex; align-items: center; gap: 16px; min-height: 60px; padding: 12px 6px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 1.05rem; }
+.svc-list a:hover span:not(.svc-arr) { color: var(--burgundy); }
+.svc-ico { flex: none; width: 28px; height: 28px; fill: none; stroke: var(--burgundy); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.svc-arr { margin-left: auto; color: var(--gold); font-size: 1.3rem; line-height: 1; }
+.svc-list a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
 /* Contact block: details on the left, map on the right (stacked on phones), like the Boonma layout. */
 .visit-grid { align-items: stretch; }
@@ -479,13 +460,6 @@ main a:not(.btn):not(.gallery-link):not(.map-open):not(.svc-grid a):not(.nav a):
 .big-phone .call, .big .call { display: inline-flex; align-items: center; min-height: 44px; }
 .work-dot { width: 32px; height: 44px; }
 
-/* Home "What We Do" on larger screens: every service visible at once, four across, no hidden swipe row */
-@media (min-width: 800px) {
-  .svc-grid.svc-track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px 22px; overflow: visible; scroll-snap-type: none; padding: 4px 0 8px; margin: 0; }
-  .svc-grid.svc-track > li { max-width: none; }
-  .svc-grid.svc-track h3 { font-size: 1.25rem; }
-  .svc-grid.svc-track h3::before { margin-bottom: 8px; }
-}
 .header-phone .call { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* Enquiry form (only built when contactForm is on) */

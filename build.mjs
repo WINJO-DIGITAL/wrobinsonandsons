@@ -92,12 +92,20 @@ const services = [
   { id: 'chairs', title: 'Chairs, Stools and Headboards', text: 'Single chairs, fireside chairs, dining chairs, stools and headboards, re-covered to look like new.', photo: 're-upholstery', alt: 'Close-up of a chair seat re-covered in striped green, red and gold fabric with brass studs', page: '/re-upholstery/' },
   { id: 'furniture', title: 'Furniture, Beds and Fitted Carpets', text: 'Furniture including Bridgecraft, Sealy beds and fitted carpets, from our showroom on Plungington Road.', photo: 'showroom', alt: 'A display of fabric sofas and chairs with table lamps' }
 ];
-const servicesHome = `<ul class="svc-grid svc-track" tabindex="0" aria-label="What We Do, swipe sideways to see more">${services
+// Simple line icons for the home "What We Do" list (decorative, so aria-hidden). Stroke colour comes from CSS.
+const svcIcon = {
+  suites: '<path d="M3 17 17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',
+  're-upholstery': '<path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/><path d="M4 18v2M20 18v2"/>',
+  repairs: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+  foam: '<rect x="3" y="7" width="18" height="10" rx="4"/><path d="M8 12h8"/>',
+  'leather-repairs': '<path d="M3 21 15 9"/><path d="M15 9l3-3 2 2-3 3"/><path d="M12 12c2 2 4 4 6 6"/>',
+  antiques: '<path d="M6 2h12M6 22h12"/><path d="M7 2c0 5 10 5 10 10S7 17 7 22"/><path d="M17 2c0 5-10 5-10 10s10 5 10 10"/>',
+  chairs: '<path d="M6 11V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v6"/><path d="M4 11h16v3H4z"/><path d="M6 14v7M18 14v7"/>',
+  furniture: '<path d="M3 18V6M3 14h18v4M21 14v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/>'
+};
+const servicesHome = `<ul class="svc-list">${services
   .map(
-    (s) => `<li><a href="${s.page || `/services/#${s.id}`}">
-  <img src="/img/${s.photo}.webp" srcset="/img/${s.photo}-480.webp 480w, /img/${s.photo}.webp 800w" sizes="(min-width: 800px) 380px, 80vw" alt="${esc(s.alt)}" width="800" height="800" loading="lazy">
-  <h3>${esc(s.title)}</h3>
-</a></li>`
+    (s) => `<li><a href="${s.page || `/services/#${s.id}`}"><svg class="svc-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${svcIcon[s.id] || ''}</svg><span>${esc(s.title)}</span><span class="svc-arr" aria-hidden="true">›</span></a></li>`
   )
   .join('')}</ul>`;
 const parker = claim('parkerKnoll');
