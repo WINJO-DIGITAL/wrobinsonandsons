@@ -493,14 +493,17 @@ main a:not(.btn):not(.gallery-link):not(.map-open):not(.svc-grid a):not(.nav a):
 html:not(.js) .js-only { display: none; }
 
 /* Home hero (option F): headline and buttons on burgundy, three recent jobs beside or below them. No text over a photo. */
-.hero.hero-f { background: var(--burgundy); color: var(--white); }
+/* Dark premium direction: near-black with a burgundy glow, gold accents. The Established band below is unchanged. */
+.hero.hero-f { background: radial-gradient(120% 70% at 80% 0%, #4a0b17 0%, #120608 60%); color: var(--white); }
 .hero-f-inner { padding: 26px 0 22px; }
 .hero-f h1 { margin: 0 0 12px; color: var(--white); font-size: clamp(1.95rem, 8vw, 2.6rem); font-weight: 500; line-height: 1.1; text-wrap: balance; }
-.hero-f h1 em { display: block; font-style: italic; font-weight: 400; color: #f0d9a0; }
-.hero-f .hero-sub { margin: 0 0 18px; color: #f3e4e6; font-size: 1.05rem; line-height: 1.45; max-width: 26em; }
+.hero-f h1 em { display: block; font-style: italic; font-weight: 400; color: var(--gold); }
+.hero-f .hero-sub { margin: 0 0 18px; color: #dccfc2; font-size: 1.05rem; line-height: 1.45; max-width: 26em; }
 .hero-f .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; }
 .hero-f .btn { min-height: 52px; padding: 10px 8px; font-size: clamp(.92rem, 4.1vw, 1.02rem); font-weight: 700; border-radius: 8px; text-align: center; white-space: nowrap; }
-.hero-f .btn-quiet { border-color: rgb(255 255 255 / .7); }
+.hero-f .btn { background: var(--gold); border-color: var(--gold); color: #120608; }
+.hero-f .btn-quiet { background: transparent; color: var(--white); border-color: rgb(255 255 255 / .35); }
+.hero-f .btn-quiet:hover { background: rgb(255 255 255 / .1); color: var(--white); }
 @media (max-width: 359px) { .hero-f .hero-actions { grid-template-columns: 1fr; } }
 /* Hero photo carousel: large slides that cross-fade slowly. Slides stack on top of each other; only .is-on is visible. */
 .hc { margin-top: 22px; }
