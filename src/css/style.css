@@ -343,9 +343,11 @@ address { font-style: normal; margin-bottom: 1em; }
 .svc-ico { flex: none; width: 28px; height: 28px; fill: none; stroke: var(--burgundy); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .svc-arr { margin-left: auto; color: var(--gold); font-size: 1.3rem; line-height: 1; }
 .svc-list a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.svc-group { margin: 0 0 22px; }
+.svc-group h3 { margin: 0 0 4px; padding-left: 6px; font: 700 .78rem var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--burgundy); }
 @media (min-width: 800px) {
-  .svc-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; max-width: none; border-top: 0; }
-  .svc-list li:nth-child(-n+2) { border-top: 1px solid var(--line); }
+  .svc-groups { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 40px; }
+  .svc-list { max-width: none; }
 }
 
 /* Contact block: details on the left, map on the right (stacked on phones), like the Boonma layout. */

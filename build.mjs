@@ -103,11 +103,20 @@ const svcIcon = {
   chairs: '<path d="M6 11V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v6"/><path d="M4 11h16v3H4z"/><path d="M6 14v7M18 14v7"/>',
   furniture: '<path d="M3 18V6M3 14h18v4M21 14v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/>'
 };
-const servicesHome = `<ul class="svc-list">${services
-  .map(
-    (s) => `<li><a href="${s.page || `/services/#${s.id}`}"><svg class="svc-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${svcIcon[s.id] || ''}</svg><span>${esc(s.title)}</span><span class="svc-arr" aria-hidden="true">›</span></a></li>`
-  )
-  .join('')}</ul>`;
+// Home "What We Do" is grouped by the kind of job, so people can find their piece quickly.
+const svcGroups = [
+  { title: 'Upholstery', ids: ['re-upholstery', 'suites', 'chairs'] },
+  { title: 'Repair and restoration', ids: ['repairs', 'leather-repairs', 'antiques', 'foam'] },
+  { title: 'Furniture and carpets', ids: ['furniture'] }
+];
+const svcItem = (s) => `<li><a href="${s.page || `/services/#${s.id}`}"><svg class="svc-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${svcIcon[s.id] || ''}</svg><span>${esc(s.title)}</span><span class="svc-arr" aria-hidden="true">›</span></a></li>`;
+const servicesHome = `<div class="svc-groups">${svcGroups
+  .map((g) => `<section class="svc-group"><h3>${esc(g.title)}</h3><ul class="svc-list">${g.ids
+    .map((id) => services.find((s) => s.id === id))
+    .filter(Boolean)
+    .map(svcItem)
+    .join('')}</ul></section>`)
+  .join('')}</div>`;
 const parker = claim('parkerKnoll');
 const servicesFull = services
   .map((s) => {
