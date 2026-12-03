@@ -226,14 +226,17 @@ const reviewsFull = `<section class="section reviews-section" id="reviews" aria-
   </div>
 </section>`;
 
+const howSteps = [
+  { t: 'Ring us or come in', d: `Call ${cfg.phone}, or call in during opening hours.` },
+  { t: 'Tell us what you need', d: 'Describe the piece, or bring a photo.' },
+  { t: 'We help you choose the finish', d: 'Look at fabrics and leathers in our showroom.' }
+];
 const howItWorks = `<section class="section how" aria-labelledby="how-h">
   <div class="wrap">
     <h2 id="how-h">How It Works</h2>
-    <ul class="how-list">
-      <li>Ring us or come in</li>
-      <li>Tell us what you need</li>
-      <li>We help you choose the finish</li>
-    </ul>
+    <ol class="how-timeline">${howSteps.map((x, i) => `
+      <li><span class="how-n" aria-hidden="true">${i + 1}</span><div><p class="how-t">${esc(x.t)}</p><p class="how-d">${esc(x.d)}</p></div></li>`).join('')}
+    </ol>
   </div>
 </section>`;
 const visitBlock = `<section class="section visit">
