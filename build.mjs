@@ -67,7 +67,7 @@ const services = [
   { id: 'repairs', title: 'Repairs and re-springing', text: 'Sagging seats, broken springs and worn frames put right, so a good piece of furniture lasts longer.', photo: 'chair-stripped-to-frame', alt: 'Wooden-framed armchair stripped back to the frame, with upholstery tools on the floor' },
   { id: 'foam', title: 'New foam cushion interiors', text: 'Replacement foam for cushions that have lost their shape.', photo: 'leather-three-seater', alt: 'Brown leather three-seater sofa' },
   { id: 'antiques', title: 'Antique restoration', text: 'Careful re-covering and repair of older and antique chairs and furniture.', photo: 'antique-chair-striped-seat', alt: 'Dark wooden antique chair with a carved back and a striped green, red and gold seat' },
-  { id: 'chairs', title: 'Chairs, stools and headboards', text: 'Single chairs, fireside chairs, dining chairs, stools and headboards, re-covered to look like new.', photo: 'red-velvet-armchair', alt: 'Armchair in red velvet with a red and cream floral back and seat' },
+  { id: 'chairs', title: 'Chairs, stools and headboards', text: 'Single chairs, fireside chairs, dining chairs, stools and headboards, re-covered to look like new.', photo: 'red-velvet-armchair', alt: 'The W. Robinson & Son van, upholsterers and furnishers in Preston' },
   { id: 'furniture', title: 'Furniture, beds and fitted carpets', text: 'Furniture including Bridgecraft, Sealy beds and fitted carpets, from our showroom on Plungington Road.', photo: 'showroom', alt: 'A display of fabric sofas and chairs with table lamps' }
 ];
 const arrow = '<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>';
@@ -91,7 +91,7 @@ const servicesFull = services
   .join('\n');
 
 const gallery = [
-  { g: 'Chairs', f: 'red-velvet-armchair', alt: 'Armchair in red velvet with a red and cream floral back and seat', cap: 'Armchair in red velvet with a floral back' },
+  { g: 'Chairs', f: 'red-velvet-armchair', alt: 'The W. Robinson & Son van, upholsterers and furnishers in Preston', cap: 'Armchair in red velvet with a floral back' },
   { g: 'Chairs', f: 'grey-floral-armchair', alt: 'Grey armchair with a floral back and seat and a diamond-pattern cushion', cap: 'Grey armchair with a floral back and seat' },
   { g: 'Antiques', f: 'antique-chair-striped-seat', alt: 'Dark wooden antique chair with a carved back and a striped green, red and gold seat', cap: 'Antique chair with a striped silk-effect seat and brass studs' },
   { g: 'Leather suites', f: 'leather-three-seater', alt: 'Brown leather three-seater sofa', cap: 'Brown leather three-seater sofa' },
@@ -145,12 +145,12 @@ const homeWork = `<ul class="gallery">${homeWorkFiles
 
 const footerServices = `<ul class="footer-links">${services.map((s) => `<li><a href="/services/#${s.id}">${esc(s.title)}</a></li>`).join('')}</ul>`;
 
-const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent(`${cfg.tradingName}, ${addressLine}`)}&output=embed`;
+const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(`${cfg.tradingName}, ${addressLine}`)}&z=16&hl=en&output=embed`;
 const mapBlock = `<section class="map-block" aria-labelledby="map-h">
   <div class="wrap">
     <h2 id="map-h">Find us on the map</h2>
     <div class="map-frame">
-      <iframe src="${esc(mapEmbed)}" title="Map showing W. Robinson &amp; Son, ${esc(addressLine)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <iframe src="${esc(mapEmbed)}" title="Map showing W. Robinson &amp; Son, ${esc(addressLine)}" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
     </div>
     <p class="map-actions"><a class="btn" href="${esc(mapsUrl)}">Open in Google Maps</a><span class="map-address">${esc(a.line1)}, ${esc(a.area)}, ${esc(a.town)}, ${esc(a.postcode)}</span></p>
   </div>
@@ -296,10 +296,10 @@ for (const file of readdirSync(join(src, 'pages')).sort()) {
       ? [
           ['property', 'og:type', 'website'], ['property', 'og:locale', 'en_GB'], ['property', 'og:site_name', cfg.tradingName],
           ['property', 'og:title', meta.title], ['property', 'og:description', meta.description], ['property', 'og:url', base + path],
-          ['property', 'og:image', base + '/img/red-velvet-armchair.webp'], ['property', 'og:image:width', '800'], ['property', 'og:image:height', '800'],
-          ['property', 'og:image:alt', 'Armchair in red velvet with a red and cream floral back and seat'],
+          ['property', 'og:image', base + '/img/van-hero.webp'], ['property', 'og:image:width', '1448'], ['property', 'og:image:height', '1086'],
+          ['property', 'og:image:alt', 'The W. Robinson & Son van, upholsterers and furnishers in Preston'],
           ['name', 'twitter:card', 'summary'], ['name', 'twitter:title', meta.title], ['name', 'twitter:description', meta.description],
-          ['name', 'twitter:image', base + '/img/red-velvet-armchair.webp']
+          ['name', 'twitter:image', base + '/img/van-hero.webp']
         ].map(([k, n, v]) => `<meta ${k}="${n}" content="${esc(v)}">`).join('\n')
       : '',
     jsonld,
