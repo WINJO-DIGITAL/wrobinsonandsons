@@ -8,7 +8,8 @@ import { fileURLToPath } from 'node:url';
 const root = dirname(fileURLToPath(import.meta.url));
 const src = join(root, 'src');
 const dist = join(root, 'dist');
-const production = process.argv.includes('--production');
+// Production = an explicit --production flag, or a Vercel production deployment. Previews stay in draft.
+const production = process.argv.includes('--production') || process.env.VERCEL_ENV === 'production';
 const cfg = JSON.parse(readFileSync(join(root, 'site.config.json'), 'utf8'));
 
 // ---------- launch gate (brief section 8.6) ----------
