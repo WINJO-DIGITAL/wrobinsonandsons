@@ -342,6 +342,10 @@ address { font-style: normal; margin-bottom: 1em; }
 .svc-ico { flex: none; width: 28px; height: 28px; fill: none; stroke: var(--burgundy); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .svc-arr { margin-left: auto; color: var(--gold); font-size: 1.3rem; line-height: 1; }
 .svc-list a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+@media (min-width: 800px) {
+  .svc-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; max-width: none; border-top: 0; }
+  .svc-list li:nth-child(-n+2) { border-top: 1px solid var(--line); }
+}
 
 /* Contact block: details on the left, map on the right (stacked on phones), like the Boonma layout. */
 .visit-grid { align-items: stretch; }
@@ -510,8 +514,8 @@ html:not(.js) .js-only { display: none; }
 .hc-toggle { min-height: 44px; min-width: 44px; padding: 0 12px; background: none; border: 1px solid rgb(255 255 255 / .6); border-radius: 999px; color: var(--white); font: 700 .85rem var(--sans); cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .hc-slide { transition: none; } }
 @media (min-width: 800px) {
-  .hero-f-inner { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: center; padding: 64px 0; }
-  .hero-f h1 { font-size: clamp(2.4rem, 3.6vw, 3.2rem); }
+  .hero-f-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 64px 0; }
+  .hero-f h1 { font-size: clamp(2.2rem, 3.3vw, 3rem); }
   .hc { margin-top: 0; }
   .hc-track { aspect-ratio: 4 / 5; max-height: 600px; width: 100%; }
 }
