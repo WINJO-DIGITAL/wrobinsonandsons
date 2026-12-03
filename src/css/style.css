@@ -495,11 +495,23 @@ html:not(.js) .js-only { display: none; }
 .hero-f .btn { min-height: 52px; padding: 10px 8px; font-size: clamp(.92rem, 4.1vw, 1.02rem); font-weight: 700; border-radius: 8px; text-align: center; white-space: nowrap; }
 .hero-f .btn-quiet { border-color: rgb(255 255 255 / .7); }
 @media (max-width: 359px) { .hero-f .hero-actions { grid-template-columns: 1fr; } }
-.hero-f-work { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 22px; }
-.hero-f-work img { display: block; width: 100%; height: 96px; object-fit: cover; border-radius: 6px; }
+/* Hero photo carousel: large slides that cross-fade slowly. Slides stack on top of each other; only .is-on is visible. */
+.hc { margin-top: 22px; }
+.hc-track { list-style: none; margin: 0; padding: 0; position: relative; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: #5a0716; }
+.hc-slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1.6s ease-in-out; }
+.hc-slide.is-on { opacity: 1; }
+.hc-slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hc-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; }
+.hc-dots { display: flex; gap: 0; }
+.hc-dot { position: relative; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.hc-dot::before { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: rgb(255 255 255 / .45); transition: background .3s, transform .3s; }
+.hc-dot[aria-current="true"]::before { background: var(--gold); transform: scale(1.25); }
+.hc-dot:focus-visible, .hc-toggle:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.hc-toggle { min-height: 44px; min-width: 44px; padding: 0 12px; background: none; border: 1px solid rgb(255 255 255 / .6); border-radius: 999px; color: var(--white); font: 700 .85rem var(--sans); cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .hc-slide { transition: none; } }
 @media (min-width: 800px) {
   .hero-f-inner { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: center; padding: 64px 0; }
   .hero-f h1 { font-size: clamp(2.4rem, 3.6vw, 3.2rem); }
-  .hero-f-work { margin-top: 0; gap: 12px; }
-  .hero-f-work img { height: 260px; }
+  .hc { margin-top: 0; }
+  .hc-track { aspect-ratio: 4 / 5; max-height: 600px; width: 100%; }
 }
