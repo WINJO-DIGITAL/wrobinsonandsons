@@ -12,6 +12,8 @@ const dist = join(root, 'dist');
 const production = process.argv.includes('--production') || process.env.VERCEL_ENV === 'production';
 const cfg = JSON.parse(readFileSync(join(root, 'site.config.json'), 'utf8'));
 const phoneOnly = cfg.contactForm === false; // no online form: phone and visit only
+// Absolute site address for canonical links, sitemap and social previews. Falls back to the Vercel production address.
+const base = (cfg.siteUrl || (production && process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : '')).replace(/\/$/, '');
 
 // ---------- launch gate (brief section 8.6) ----------
 if (production) {
@@ -69,15 +71,14 @@ const services = [
   { id: 'chairs', title: 'Chairs, stools and headboards', text: 'Single chairs, fireside chairs, dining chairs, stools and headboards, re-covered to look like new.', photo: 'red-velvet-armchair', alt: 'Armchair in red velvet with a red and cream floral back and seat' }
 ];
 const arrow = '<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>';
-const servicesHome = services
-  .slice(0, 4)
+const servicesHome = `<ul class="svc-list">${services
   .map(
-    (s) => `<li class="svc-card" data-reveal><a href="/services/#${s.id}">
-  <span class="svc-media"><img src="/img/${s.photo}.webp" alt="${esc(s.alt)}" width="800" height="800" loading="lazy"></span>
-  <span class="svc-body"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p><span class="more">Find out more ${arrow}</span></span>
+    (s) => `<li class="svc-row" data-reveal><a href="/services/#${s.id}">
+  <img src="/img/${s.photo}.webp" alt="${esc(s.alt)}" width="800" height="800" loading="lazy">
+  <span class="svc-text"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></span>${arrow}
 </a></li>`
   )
-  .join('');
+  .join('')}</ul>`;
 const parker = claim('parkerKnoll');
 const servicesFull = services
   .map((s, i) => {
@@ -132,6 +133,49 @@ const turnstile = cfg.turnstileSiteKey
 const turnstileScript = cfg.turnstileSiteKey ? '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>' : '';
 const payments = claim('payments');
 
+const phoneTel = cfg.phone ? `tel:${toTel(cfg.phone)}` : '#';
+const phoneText = cfg.phone ? esc(cfg.phone) : tbc('Phone to confirm');
+const openStatus =
+  h0 && !h0.closed && h0.days === 'Monday to Friday'
+    ? `<p class="open-status" data-days="1,2,3,4,5" data-open="${esc(h0.open)}" data-close="${esc(h0.close)}" hidden><span class="os-text"></span></p>`
+    : '';
+
+const faqItems = [
+  ['Where are you?', `We are at ${esc(addressLine)}. <a href="${esc(mapsUrl)}">Get directions</a>.`],
+  ['When are you open?', `We are open ${esc(hoursText)}.`],
+  ['How do I get a quote?', `Ring us on ${phoneHtml} or call in during opening hours and tell us what you have. We will talk through what it needs and what it would cost.`],
+  ['What do you work on?', 'Re-upholstery, repairs and re-springing, new foam cushions, antique restoration, made-to-measure suites, and chairs, stools and headboards.']
+];
+const faq = `<div class="faq-list">${faqItems.map(([q, ans]) => `<details><summary>${q}</summary><p>${ans}</p></details>`).join('')}</div>`;
+
+const bentoFiles = ['red-velvet-armchair', 'antique-chair-striped-seat', 'leather-three-seater', 'grey-floral-armchair', 'leather-armchair', 'chair-stripped-to-frame'];
+const bento = `<ul class="bento">${bentoFiles
+  .map((f) => gallery.find((g) => g.f === f))
+  .map(
+    (i) => `<li data-reveal><a class="gallery-link" href="/img/${i.f}.webp" data-caption="${esc(i.cap)}"><img src="/img/${i.f}.webp" alt="${esc(i.alt)}" width="800" height="800" loading="lazy"><span class="gallery-cap">${esc(i.cap)}</span><span class="zoom" aria-hidden="true"><svg class="i"><use href="#i-plus"/></svg></span></a></li>`
+  )
+  .join('')}</ul>`;
+
+const footerServices = `<ul class="footer-links">${services.map((s) => `<li><a href="/services/#${s.id}">${esc(s.title)}</a></li>`).join('')}</ul>`;
+
+const contactBand = `<section class="section cta contact-band">
+  <div class="wrap band-grid">
+    <div>
+      <p class="eyebrow">Get in touch</p>
+      <h2>Got something that needs doing?</h2>
+      <p>Ring us or call in during opening hours. We are happy to talk through what you have.</p>
+      <p class="band-phone">${phoneHtml}</p>
+      <p class="actions"><a class="btn btn-large" href="${esc(mapsUrl)}">Get directions</a><a class="btn btn-large btn-ghost" href="/contact/">Contact details</a></p>
+    </div>
+    <div class="band-card">
+      <h3>Find us</h3>
+      <address>${esc(a.line1)}<br>${esc(a.area)}, ${esc(a.town)}<br>${esc(a.postcode)}</address>
+      <h3>Opening hours</h3>
+      ${hoursTable}
+    </div>
+  </div>
+</section>`;
+
 // ---------- data available to templates ----------
 const data = {
   tradingName: esc(cfg.tradingName),
@@ -148,6 +192,13 @@ const data = {
   infoAddress: esc(`${a.line1}, ${a.area}, ${a.town}`),
   badgeClaim: claim('established'),
   servicesHome,
+  faq,
+  bento,
+  footerServices,
+  contactBand,
+  openStatus,
+  phoneTel,
+  phoneText,
   servicesFull,
   gallery: galleryHtml,
   trust,
@@ -200,17 +251,17 @@ for (const file of readdirSync(join(src, 'pages')).sort()) {
     .map(([href, label]) => `<li><a href="${href}"${href === path ? ' aria-current="page"' : ''}>${label}</a></li>`)
     .join('');
   const indexable = meta.index !== 'no' && production;
-  const hasAll = cfg.phone && cfg.email && cfg.siteUrl;
+  const hasAll = cfg.phone && base;
   const jsonld =
     path === '/' && production && hasAll
       ? `<script type="application/ld+json">${JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'LocalBusiness',
           name: cfg.tradingName,
-          url: cfg.siteUrl,
+          url: base,
           telephone: cfg.phone,
-          email: cfg.email,
-          image: cfg.siteUrl + '/img/red-velvet-armchair.webp',
+          ...(cfg.email ? { email: cfg.email } : {}),
+          image: base + '/img/red-velvet-armchair.webp',
           address: { '@type': 'PostalAddress', streetAddress: a.line1, addressLocality: a.town, addressRegion: 'Lancashire', postalCode: a.postcode, addressCountry: 'GB' },
           openingHoursSpecification: cfg.hours.filter((h) => !h.closed).map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: h.open, closes: h.close }))
         })}</script>`
@@ -220,7 +271,17 @@ for (const file of readdirSync(join(src, 'pages')).sort()) {
     title: esc(meta.title),
     description: esc(meta.description),
     robots: indexable ? '' : '<meta name="robots" content="noindex">',
-    canonical: cfg.siteUrl && indexable ? `<link rel="canonical" href="${esc(cfg.siteUrl + path)}">` : '',
+    canonical: base && indexable ? `<link rel="canonical" href="${esc(base + path)}">` : '',
+    social: base && indexable
+      ? [
+          ['property', 'og:type', 'website'], ['property', 'og:locale', 'en_GB'], ['property', 'og:site_name', cfg.tradingName],
+          ['property', 'og:title', meta.title], ['property', 'og:description', meta.description], ['property', 'og:url', base + path],
+          ['property', 'og:image', base + '/img/red-velvet-armchair.webp'], ['property', 'og:image:width', '800'], ['property', 'og:image:height', '800'],
+          ['property', 'og:image:alt', 'Armchair in red velvet with a red and cream floral back and seat'],
+          ['name', 'twitter:card', 'summary'], ['name', 'twitter:title', meta.title], ['name', 'twitter:description', meta.description],
+          ['name', 'twitter:image', base + '/img/red-velvet-armchair.webp']
+        ].map(([k, n, v]) => `<meta ${k}="${n}" content="${esc(v)}">`).join('\n')
+      : '',
     jsonld,
     nav,
     headerCall: phoneHtml,
@@ -235,9 +296,9 @@ for (const file of readdirSync(join(src, 'pages')).sort()) {
   if (indexable) sitemap.push(path);
 }
 
-if (production && cfg.siteUrl) {
-  writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map((p) => `<url><loc>${cfg.siteUrl}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
-  writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${cfg.siteUrl}/sitemap.xml\n`);
+if (production && base) {
+  writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map((p) => `<url><loc>${base}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
+  writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`);
 } else {
   writeFileSync(join(dist, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 }

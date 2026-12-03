@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{title}}</title>
 <meta name="description" content="{{description}}">
+<meta name="theme-color" content="#faf6f0">
+{{social}}
 {{robots}}
 {{canonical}}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,6 +16,7 @@
 <script src="/js/nav.js" defer></script>
 <script src="/js/progress.js" defer></script>
 <script src="/js/reveal.js" defer></script>
+<script src="/js/status.js" defer></script>
 <script src="/js/gallery.js" defer></script>
 {{jsonld}}
 </head>
@@ -55,18 +58,18 @@
       <img src="/img/wrobinson-logo-reversed.svg" alt="{{tradingName}}, {{descriptor}}" width="1157" height="208" class="footer-logo">
     </div>
     <div>
+      <h2>What we do</h2>
+      {{footerServices}}
+    </div>
+    <div>
       <h2>Find us</h2>
       <address>{{addressBlock}}</address>
+      <p>{{phone}}</p>
       <p><a href="{{mapsUrl}}">Get directions</a></p>
     </div>
     <div>
       <h2>Opening hours</h2>
       {{hoursTable}}
-    </div>
-    <div>
-      <h2>Contact</h2>
-      <p>{{phone}}</p>
-      <p><a href="/contact/">Contact us</a></p>
     </div>
   </div>
   <div class="wrap footer-base">

@@ -9,8 +9,9 @@ path: /
       <p class="eyebrow">Upholsterers in Fulwood, Preston</p>
       <h1>Furniture that is worth <em>keeping</em>, made good again.</h1>
       <p class="lead">Re-upholstery, repairs, restoration and made-to-measure suites from {{tradingName}}, on Plungington Road.</p>
+      {{openStatus}}
       <p class="actions">
-        <a class="btn btn-large" href="/contact/">Contact us <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-large" href="{{phoneTel}}"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg> Call {{phoneText}}</a>
         <a class="btn btn-quiet btn-large" href="/our-work/">See our work</a>
       </p>
       <ul class="facts">
@@ -35,12 +36,26 @@ path: /
   <div class="wrap"><ul>{{trust}}</ul></div>
 </section>
 
-<section class="section">
+<section class="section what">
+  <div class="wrap section-split">
+    <div class="sticky">
+      <p class="eyebrow">Our services</p>
+      <h2>What we do</h2>
+      <p>Every job is different, so we quote for each one. Ring us or call in and tell us what you have.</p>
+      <p><a class="btn btn-quiet" href="/services/">See everything we do <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    </div>
+    <div>{{servicesHome}}</div>
+  </div>
+</section>
+
+<section class="section work">
   <div class="wrap">
-    <p class="eyebrow">Our services</p>
-    <h2>What we do</h2>
-    <ul class="cards">{{servicesHome}}</ul>
-    <p class="more-link"><a href="/services/">See everything we do <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    <div class="section-head">
+      <div><p class="eyebrow">Recent work</p><h2>See some of our work</h2></div>
+      <p>Chairs, suites and antiques, from leather sofas to carved dining chairs.</p>
+    </div>
+    {{bento}}
+    <p class="more-link"><a href="/our-work/">See all our work <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
   </div>
 </section>
 
@@ -57,22 +72,15 @@ path: /
   </div>
 </section>
 
-<section class="section section-tint">
-  <div class="wrap split">
+<section class="section faq">
+  <div class="wrap section-split">
     <div>
-      <p class="eyebrow">Recent work</p>
-      <h2>See some of our work</h2>
-      <p>Chairs, suites and antiques, from leather sofas to carved dining chairs.</p>
-      <p><a class="btn btn-quiet" href="/our-work/">Our work <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      <p class="eyebrow">Questions</p>
+      <h2>Before you come</h2>
+      <p>The basics, in case they save you a call.</p>
     </div>
-    <img class="framed" src="/img/antique-chair-striped-seat.webp" alt="Dark wooden antique chair with a carved back and a striped green, red and gold seat" width="800" height="800" loading="lazy">
+    {{faq}}
   </div>
 </section>
 
-<section class="section cta">
-  <div class="wrap">
-    <h2>Got something that needs doing?</h2>
-    <p>Ring us or call in during opening hours. We are happy to talk through what you have.</p>
-    <p><a class="btn btn-large" href="/contact/">Contact us</a></p>
-  </div>
-</section>
+{{contactBand}}
