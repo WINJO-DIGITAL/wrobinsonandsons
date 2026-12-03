@@ -367,3 +367,12 @@ address { font-style: normal; margin-bottom: 1em; }
 .delivery-photo img { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgb(60 6 16 / .12); }
 .delivery-area { font-size: 1.15rem; margin: 0 0 1em; }
 @media (min-width: 800px) { .delivery-grid { grid-template-columns: 1fr 1.1fr; gap: 56px; } }
+
+/* Delivery section: background matched to the van photo so the van sits in it */
+.delivery { background: #730111; color: #fff; }
+.delivery h2 { color: #fff; }
+.delivery .big-phone, .delivery .delivery-area { color: #fff; }
+.delivery .big-phone a { color: #fff; }
+.delivery .btn-quiet { color: #fff; border-color: #fff; }
+.delivery .btn-quiet:hover { background: #fff; color: #730111; }
+.delivery-photo img { border-radius: 0; box-shadow: none; }
