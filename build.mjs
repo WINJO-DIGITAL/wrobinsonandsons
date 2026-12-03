@@ -119,12 +119,7 @@ const galleryHtml = ['Chairs', 'Antiques', 'Leather Suites', 'Showroom', 'In the
   )
   .join('\n');
 
-const trust = [
-  claim('freeEstimates'),
-  cfg.hours[0] && !cfg.hours[0].closed
-    ? `<b>Open</b><span>${esc(cfg.hours[0].days)}</span></li><li><b>Hours</b><span>${to12(cfg.hours[0].open)} to ${to12(cfg.hours[0].close)}</span>`
-    : ''
-]
+const trust = [claim('freeEstimates'), claim('established')]
   .filter(Boolean)
   .map((t) => `<li>${t}</li>`)
   .join('');

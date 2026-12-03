@@ -351,11 +351,10 @@ address { font-style: normal; margin-bottom: 1em; }
 
 @media (min-width: 800px) { .hero-craft .btn { white-space: normal; } }
 
-/* Band under the hero: two tidy rows, a small gold label and the detail beside it. */
-.trust ul { flex-direction: column; align-items: center; gap: 8px; padding: 18px 0; }
-.trust li { display: grid; grid-template-columns: 4.6rem auto; gap: 10px; align-items: baseline; width: min(100%, 17rem); font-weight: 500; font-size: 1.02rem; }
-.trust li b { color: var(--gold); text-transform: uppercase; letter-spacing: .16em; font-size: .78rem; font-weight: 700; }
-@media (min-width: 800px) { .trust ul { flex-direction: row; justify-content: center; gap: 12px 56px; } .trust li { width: auto; } }
+/* Band under the hero: just the heritage line, in gold italic between two thin rules. */
+.trust ul { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 6px 32px; padding: 20px 0; }
+.trust li { display: flex; align-items: center; gap: 16px; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.25rem; color: #f0d9a0; }
+.trust li::before, .trust li::after { content: ""; width: 38px; height: 1px; background: var(--gold); }
 
 /* Contact page: let the hours table fit narrow phones (day names may wrap, times stay together). */
 .contact-grid > * { min-width: 0; }
