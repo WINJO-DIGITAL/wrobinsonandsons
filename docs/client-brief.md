@@ -19,6 +19,7 @@
 | YELL-S | Yell search results, https://www.yell.com/s/upholsterers-preston-lancashire.html | 3 Dec 2026 |
 | VAN | Photo of the business van, `docs/assets/source-photos/IMG_3044.webp` (200 × 150 pixels) | 3 Dec 2026 |
 | PHOTO | The seven other supplied photos in `docs/assets/source-photos/` (800 × 800 pixels) | 3 Dec 2026 |
+| YELL-M | Screenshot of the Yell listing on a phone (business overview, services, photos), supplied by the client | 3 Dec 2026 |
 
 Companies House, Google Maps and the owner have **not** been checked yet. That is step one of the verification plan (section 8).
 
@@ -33,7 +34,7 @@ Companies House, Google Maps and the owner have **not** been checked yet. That i
 | F-03 | Legal name and business type (sole trader or limited company) | None | Not found | [ ] |
 | F-04 | Van describes the business as "Furnishers & Upholsterers" | VAN | Unconfirmed | [ ] |
 | F-05 | Address: 243 Plungington Rd, Fulwood, Preston, PR2 3PQ | YELL-P; VAN (van omits "Fulwood") | Unconfirmed (two sources agree) | [ ] |
-| F-06 | Founded in 1947 | YELL-P overview | Unconfirmed | [ ] |
+| F-06 | Founded in 1947. The Yell overview reads: "Robinson & Sons Upholsterers and Furnishers was founded in 1947." | YELL-P overview; YELL-M | Unconfirmed (two sources agree on the year, but the name in the same sentence differs: see F-02) | [ ] |
 | F-07 | Van lettering shows an "Est." date that appears to read 1969 | VAN | **Conflicting** with F-06. Low confidence: the image is 200 pixels wide and the digits are not reliably legible. | [ ] |
 | F-08 | "Many years experience" | YELL-P "Why choose us" | Unverifiable as worded. Do not use without a number from the owner. | [ ] |
 | F-09 | "High quality" and "Quality service" | YELL-P "Why choose us" | Subjective Yell tags. Do not use as claims. | [ ] |
@@ -41,10 +42,10 @@ Companies House, Google Maps and the owner have **not** been checked yet. That i
 | F-11 | Landline on the van reads 01772 715598 | VAN | Unconfirmed. Low confidence (small image). | [ ] |
 | F-12 | Landline listed as 01772 719598 | YELL-S | **Conflicting** with F-11 (one digit differs) | [ ] |
 | F-13 | Mobile on the van reads 07860 821980 | VAN | Unconfirmed. Low confidence. | [ ] |
-| F-14 | After-hours number 01772 796715 | YELL-P overview ("After hours number is 01772796715") | Unconfirmed | [ ] |
+| F-14 | After-hours number 01772 796715 | YELL-P overview ("After hours number is 01772796715"); YELL-M | Unconfirmed. Same number on both views. | [ ] |
 | F-15 | Email address | None found on any source | Not found | [ ] |
-| F-16 | Services: suites made to measure; repairs and re-springing; new foam cushion interiors; antique restoration; free estimates and deliveries | YELL-P overview | Unconfirmed | [ ] |
-| F-17 | Items worked on: single chairs, fireside chairs, headboards, dining chairs, three-piece suites, stools, Parker Knoll chairs | YELL-P overview (Yell spells it "Parker knolls") | Unconfirmed. Confirm brand wording. | [ ] |
+| F-16 | Services: suites made to measure; repairs and re-springing; new foam cushion interiors; antique restoration; free estimates and deliveries | YELL-P overview; YELL-M ("Free estimates & deliveries") | Unconfirmed | [ ] |
+| F-17 | Items worked on: single chairs, fireside chairs, headboards, dining chairs, three-piece suites, stools, Parker Knoll chairs | YELL-P overview; YELL-M (Yell spells it "Parker knolls") | Unconfirmed. Both views list the same items. Confirm the brand wording. | [ ] |
 | F-18 | Yell categories: antique repair and restoration, furniture repair and restoration, furniture springs, re-upholstery, soft furnishing repair, headboards, dining room chairs, pelmets | YELL-P "Products & Services" | Unconfirmed. Pelmets and soft furnishing repair appear only here. | [ ] |
 | F-19 | Payment accepted: cash and cheque | YELL-P page metadata | Unconfirmed. No card option listed. | [ ] |
 | F-20 | No customer reviews on Yell (0 ratings) | YELL-P; YELL-S | Confirmed as at 3 Dec 2026 | n/a |
@@ -127,10 +128,10 @@ All eight items below were supplied with this brief. The assumption that they ar
 | IMG_3043.webp | Armchair in red velvet with a red and cream floral back, seat and a diamond-pattern cushion | 800 × 800 | Unknown | [TO CONFIRM] | Gallery: new or re-covered chairs |
 | IMG_3042.webp | Dark-wood antique-style chair with carved back and a striped green, red and gold seat, close-nailed with brass studs | 800 × 800 | Unknown | [TO CONFIRM] | Gallery: antique restoration |
 | IMG_3041.webp | Brown leather three-seater sofa with a matching chair at the left | 800 × 800 | Unknown | [TO CONFIRM] | Gallery: leather suites |
-| IMG_3040.webp | Brown leather armchair | 800 × 800 | Unknown | [TO CONFIRM] | Gallery: leather suites |
-| IMG_3039.webp | Wooden-framed armchair stripped back to the frame, with a staple gun, hammer, scissors and pliers on the floor | 800 × 800 | Unknown | [TO CONFIRM] | "How we work" section |
-| IMG_3038.webp | Showroom with a display of fabric sofas and chairs under table lamps | 800 × 800 | Unknown | [TO CONFIRM] | About / Visit us |
-| IMG_3037.webp | Grey floral armchair with a diamond-pattern cushion | 800 × 800 | Unknown | [TO CONFIRM] | Gallery: made-to-measure suites |
+| IMG_3040.webp | Brown leather armchair | 800 × 800 | Unknown | [TO CONFIRM] | Gallery: leather suites. Also one of the four Yell photos shown in YELL-M. |
+| IMG_3039.webp | Wooden-framed armchair stripped back to the frame, with a staple gun, hammer, scissors and pliers on the floor | 800 × 800 | Unknown | [TO CONFIRM] | "How we work" section. Also one of the four Yell photos shown in YELL-M. |
+| IMG_3038.webp | Showroom with a display of fabric sofas and chairs under table lamps | 800 × 800 | Unknown | [TO CONFIRM] | About / Visit us. Also one of the four Yell photos shown in YELL-M. |
+| IMG_3037.webp | Grey floral armchair with a diamond-pattern cushion | 800 × 800 | Unknown | [TO CONFIRM] | Gallery: made-to-measure suites. Also one of the four Yell photos shown in YELL-M. |
 
 ### Photos still needed from the owner
 
@@ -457,7 +458,7 @@ Do not launch until: all fact sheet lines used on the site are signed off; the f
 
 1. Is the business called "W Robinson & Son" or "Robinson & Sons"? What is its legal name, and is it a limited company or a sole trader?
 2. What year did the business start: 1947 (as on Yell), the date painted on the van, or another? What document can show it?
-3. What is the right landline: 01772 715598 (read from the van) or 01772 719598 (on Yell)? Is 01772 796715 the after-hours line, and should it appear on the site?
+3. What is the right landline: 01772 715598 (read from the van) or 01772 719598 (on Yell)? Is 01772 796715 the after-hours line (Yell shows it as such), and should it appear on the site?
 4. What is the mobile number? Does the van's 07860 821980 still work?
 5. What email address should enquiries go to, and how quickly will someone reply?
 6. Are the hours Monday to Friday 08:30–16:30, closed weekends, right? Is there Saturday opening by appointment?

@@ -2,16 +2,31 @@
   "tradingName": "W. Robinson & Son",
   "legalName": null,
   "descriptor": "Furnishers & Upholsterers",
-  "address": { "line1": "243 Plungington Road", "area": "Fulwood", "town": "Preston", "postcode": "PR2 3PQ" },
+  "address": {
+    "line1": "243 Plungington Road",
+    "area": "Fulwood",
+    "town": "Preston",
+    "postcode": "PR2 3PQ"
+  },
   "phone": null,
-  "phoneCandidates": ["01772 715598", "01772 719598"],
+  "phoneCandidates": [
+    "01772 715598",
+    "01772 719598"
+  ],
   "mobile": null,
-  "afterHours": null,
+  "afterHours": "01772 796715",
   "showAfterHours": false,
   "email": null,
   "hours": [
-    { "days": "Monday to Friday", "open": "08:30", "close": "16:30" },
-    { "days": "Saturday and Sunday", "closed": true }
+    {
+      "days": "Monday to Friday",
+      "open": "08:30",
+      "close": "16:30"
+    },
+    {
+      "days": "Saturday and Sunday",
+      "closed": true
+    }
   ],
   "responseTime": null,
   "retention": null,
@@ -27,11 +42,29 @@
     "Something else"
   ],
   "claims": {
-    "freeEstimates": { "text": "Free estimates and deliveries", "confirmed": false },
-    "established": { "text": "Established", "value": null, "confirmed": false },
-    "payments": { "text": "We accept", "value": null, "confirmed": false },
-    "deliveryArea": { "text": "We deliver to", "value": null, "confirmed": false },
-    "parkerKnoll": { "text": "Parker Knoll chairs", "confirmed": false }
+    "freeEstimates": {
+      "text": "Free estimates and deliveries",
+      "confirmed": false
+    },
+    "established": {
+      "text": "Established",
+      "value": null,
+      "confirmed": false
+    },
+    "payments": {
+      "text": "We accept",
+      "value": null,
+      "confirmed": false
+    },
+    "deliveryArea": {
+      "text": "We deliver to",
+      "value": null,
+      "confirmed": false
+    },
+    "parkerKnoll": {
+      "text": "Parker Knoll chairs",
+      "confirmed": false
+    }
   },
   "confirmed": {
     "name": false,
@@ -45,6 +78,8 @@
   },
   "_notes": {
     "phone": "Brief fact F-11 vs F-12: the van reads 01772 715598, Yell lists 01772 719598. Do not set until the owner confirms.",
-    "confirmed": "Set each flag to true only when the owner has signed off that item (brief section 8.1)."
+    "confirmed": "Set each flag to true only when the owner has signed off that item (brief section 8.1).",
+    "afterHours": "Shown on the Yell profile (YELL-P and the client screenshot YELL-M) as the after-hours number. Keep showAfterHours false until the owner confirms it.",
+    "services": "Yell and the client screenshot list the same items (single chairs, fireside chairs, headboards, dining chairs, three-piece suites, stools, Parker knolls, free estimates and deliveries). The site still shows only what the owner has confirmed."
   }
 }
