@@ -223,19 +223,29 @@ address { font-style: normal; margin-bottom: 1em; }
   .svc-grid p { margin: 0 12px 12px; font-size: .9rem; }
   .gallery-cap { padding: 8px 10px; font-size: .88rem; }
   .section { padding: 40px 0; }
-  /* Our Work on phones: one large photo per row, same shape, with a readable caption */
-  .gallery-groups .gallery { grid-template-columns: 1fr; gap: 28px; }
+  /* Our Work on phones: pairs side by side, a lone photo goes full width, captions stay readable */
+  .gallery-groups .gallery { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .gallery-groups .gg-1 .gallery { grid-template-columns: 1fr; }
   .gallery-groups .gallery-link { border-radius: 14px; }
-  .gallery-groups .gallery-link img { aspect-ratio: 4 / 3; }
-  .gallery-groups .gallery-cap { font-size: 1.15rem; padding: 14px 18px; color: var(--burgundy); font-family: var(--serif); }
+  .gallery-groups .gallery-link img { aspect-ratio: 1; }
+  .gallery-groups .gg-1 .gallery-link img { aspect-ratio: 4 / 3; }
+  .gallery-groups .gallery-cap { font-size: 1rem; line-height: 1.35; padding: 10px 12px; color: var(--burgundy); font-family: var(--serif); }
+  .gallery-groups .gg-1 .gallery-cap { font-size: 1.15rem; padding: 14px 18px; }
 }
 .hours th { white-space: nowrap; }
 .site-footer .hours { max-width: none; }
 @media (min-width: 800px) { .footer-grid { grid-template-columns: 1.1fr 1fr 1fr 1.25fr; } }
 
+/* Our Work on larger screens: three photos across. A group with two photos spans two columns, a single photo spans one */
+.gallery-groups .gallery > li { display: flex; }
+.gallery-groups .gallery-link { flex: 1; display: flex; flex-direction: column; }
+.gallery-groups .gallery-link .gallery-cap { flex: 1; }
 @media (min-width: 800px) {
-  .gallery-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; align-items: start; }
-  .gallery-groups .gallery { grid-template-columns: repeat(2, 1fr); }
+  .gallery-groups { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0 24px; align-items: start; }
+  .gallery-groups .gg-2 { grid-column: span 4; }
+  .gallery-groups .gg-1 { grid-column: span 2; }
+  .gallery-groups .gallery { gap: 24px; grid-template-columns: repeat(2, 1fr); }
+  .gallery-groups .gg-1 .gallery { grid-template-columns: 1fr; }
 }
 @media (max-width: 799px) { .service-media img { aspect-ratio: 4 / 3; max-height: 300px; } }
 

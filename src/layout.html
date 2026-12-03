@@ -76,7 +76,8 @@
 
 <div class="mobile-bar" role="region" aria-label="Quick actions">
   <a class="btn mobile-call" href="{{phoneTel}}" aria-label="Call us on {{phoneText}}">Call Us</a>
-  <a class="btn btn-quiet" href="/contact/">Contact Us</a>
+  {{#if notContact}}<a class="btn btn-quiet" href="/contact/">Contact Us</a>{{/if}}
+  {{#if onContact}}<a class="btn btn-quiet" href="{{mapsUrl}}">Directions</a>{{/if}}
 </div>
 </body>
 </html>

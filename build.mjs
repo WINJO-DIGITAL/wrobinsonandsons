@@ -107,7 +107,7 @@ const altFor = (i) => (i.alt.trim().toLowerCase() === i.cap.trim().toLowerCase()
 const slug = (g) => g.replace(/\W+/g, '-').toLowerCase();
 const galleryHtml = ['Chairs', 'Antiques', 'Leather Suites', 'Showroom', 'In the Workshop']
   .map(
-    (g) => `<section class="gallery-group" aria-labelledby="g-${slug(g)}">
+    (g) => `<section class="gallery-group gg-${Math.min(gallery.filter((i) => i.g === g).length, 2)}" aria-labelledby="g-${slug(g)}">
 <h2 id="g-${slug(g)}">${g}</h2>
 <ul class="gallery">${gallery
       .filter((i) => i.g === g)
@@ -340,7 +340,9 @@ for (const file of readdirSync(join(src, 'pages')).sort()) {
     headerCall: phoneHtml,
     headerPhone,
     draftBanner: production ? '' : '<div class="draft-banner" role="note">Draft preview. Items marked <span class="tbc">like this</span> are waiting for the owner to confirm. Not for publishing.</div>',
-    bodyClass: meta.bodyClass || ''
+    bodyClass: meta.bodyClass || '',
+    onContact: path === '/contact/' ? '1' : '',
+    notContact: path === '/contact/' ? '' : '1'
   };
   pageVars.content = render(body, pageVars);
   const html = render(layout, pageVars);
