@@ -92,10 +92,11 @@ const gallery = [
   { g: 'Antiques', f: 'antique-chair-striped-seat', alt: 'Dark wooden antique chair with a carved back and a striped green, red and gold seat', cap: 'Antique chair with a striped silk-effect seat and brass studs' },
   { g: 'Leather suites', f: 'leather-three-seater', alt: 'Brown leather three-seater sofa', cap: 'Brown leather three-seater sofa' },
   { g: 'Leather suites', f: 'leather-armchair', alt: 'Brown leather armchair', cap: 'Brown leather armchair' },
+  { g: 'Showroom', f: 'showroom', alt: 'A display of fabric sofas and chairs with table lamps', cap: 'Our showroom on Plungington Road' },
   { g: 'In the workshop', f: 'chair-stripped-to-frame', alt: 'Wooden-framed armchair stripped back to the frame, with a staple gun, hammer and scissors on the floor', cap: 'A chair stripped back to the frame, ready to be rebuilt' }
 ];
 const slug = (g) => g.replace(/\W+/g, '-').toLowerCase();
-const galleryHtml = ['Chairs', 'Antiques', 'Leather suites', 'In the workshop']
+const galleryHtml = ['Chairs', 'Antiques', 'Leather suites', 'Showroom', 'In the workshop']
   .map(
     (g) => `<section class="gallery-group" aria-labelledby="g-${slug(g)}">
 <h2 id="g-${slug(g)}">${g}</h2>

@@ -333,6 +333,7 @@ h1 em { font-style: italic; color: var(--burgundy); font-weight: 500; }
 
 /* split image frame */
 .split h2 { margin-bottom: .4em; }
+.van { max-width: 320px; border-radius: 12px; }
 .framed { border-radius: 16px; padding: 8px; background: var(--white); box-shadow: var(--shadow); transform: rotate(1.5deg); }
 
 /* page heads */
@@ -395,3 +396,5 @@ input:hover, select:hover, textarea:hover { border-color: var(--ink); }
 .footer-base p { margin: 0; }
 .stamp { margin: 0; }
 .stamp-mark { background: var(--gold); }
+
+.van { max-width: 320px; border-radius: 12px; }

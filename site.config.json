@@ -48,8 +48,8 @@
     },
     "established": {
       "text": "Established",
-      "value": null,
-      "confirmed": false
+      "value": "1947",
+      "confirmed": true
     },
     "payments": {
       "text": "We accept",
