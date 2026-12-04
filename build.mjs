@@ -67,6 +67,10 @@ const hoursTable = `<table class="hours"><caption class="visually-hidden">Openin
   .join('')}</tbody></table>${cfg.confirmed.hours || production ? '' : `<p>${tbc('Hours to confirm')}</p>`}`;
 const hoursText = cfg.hours.map((h) => `${h.days}: ${h.closed ? 'closed' : `${to12(h.open)} to ${to12(h.close)}`}`).join('; ');
 
+// Intrinsic sizes: three photos were trimmed of their black letterbox bars, so they are not square.
+const dims = { 'red-velvet-armchair': [800, 733], showroom: [800, 601], 'leather-armchair': [800, 789] };
+const wh = (f) => `width="${(dims[f] || [800, 800])[0]}" height="${(dims[f] || [800, 800])[1]}"`;
+
 const services = [
   { id: 'suites', title: 'Made-to-Measure Suites', text: 'New sofas and chairs made to fit your room and your taste.', photo: 'grey-floral-armchair', alt: 'Grey armchair with a floral back and seat and a diamond-pattern cushion' },
   { id: 'repairs', title: 'Repairs and Re-Springing', text: 'Sagging seats, broken springs and worn frames put right, so a good piece of furniture lasts longer.', photo: 'chair-stripped-to-frame', alt: 'Wooden-framed armchair stripped back to the frame, with upholstery tools on the floor' },
@@ -78,7 +82,7 @@ const services = [
 const servicesHome = `<ul class="svc-grid svc-track" tabindex="0" aria-label="What We Do, swipe sideways to see more">${services
   .map(
     (s) => `<li><a href="/services/#${s.id}">
-  <img src="/img/${s.photo}.webp" srcset="/img/${s.photo}-480.webp 480w, /img/${s.photo}.webp 800w" sizes="(min-width: 800px) 380px, 80vw" alt="${esc(s.alt)}" width="800" height="800" loading="lazy">
+  <span class="svc-media"><img src="/img/${s.photo}.webp" srcset="/img/${s.photo}-480.webp 480w, /img/${s.photo}.webp 800w" sizes="(min-width: 900px) 360px, (min-width: 600px) 45vw, 80vw" alt="${esc(s.alt)}" ${wh(s.photo)} loading="lazy"></span>
   <h3>${esc(s.title)}</h3>
 </a></li>`
   )
@@ -88,7 +92,7 @@ const servicesFull = services
   .map((s) => {
     const extra = s.id === 'chairs' && parker ? `<p class="extra">${parker}</p>` : '';
     return `<article class="service" id="${s.id}">
-  <div class="service-media"><img src="/img/${s.photo}.webp" srcset="/img/${s.photo}-480.webp 480w, /img/${s.photo}.webp 800w" sizes="(min-width: 800px) 33vw, 50vw" alt="${esc(s.alt)}" width="800" height="800" loading="lazy"></div>
+  <div class="service-media"><img src="/img/${s.photo}.webp" srcset="/img/${s.photo}-480.webp 480w, /img/${s.photo}.webp 800w" sizes="(min-width: 800px) 33vw, 50vw" alt="${esc(s.alt)}" ${wh(s.photo)} loading="lazy"></div>
   <div class="service-copy"><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p>${extra}</div>
 </article>`;
   })
@@ -112,7 +116,7 @@ const galleryHtml = ['Chairs', 'Antiques', 'Leather Suites', 'Showroom', 'In the
 <ul class="gallery">${gallery
       .filter((i) => i.g === g)
       .map(
-        (i) => `<li><a class="gallery-link" href="/img/${i.f}.webp" data-caption="${esc(i.cap)}"><img src="/img/${i.f}.webp" alt="${altFor(i)}" srcset="/img/${i.f}-480.webp 480w, /img/${i.f}.webp 800w" sizes="(min-width: 800px) 45vw, 100vw" width="800" height="800" loading="lazy"><span class="gallery-cap">${esc(i.cap)}</span></a></li>`
+        (i) => `<li><a class="gallery-link" href="/img/${i.f}.webp" data-caption="${esc(i.cap)}"><img src="/img/${i.f}.webp" alt="${altFor(i)}" srcset="/img/${i.f}-480.webp 480w, /img/${i.f}.webp 800w" sizes="(min-width: 800px) 45vw, 100vw" ${wh(i.f)} loading="lazy"><span class="gallery-cap">${esc(i.cap)}</span></a></li>`
       )
       .join('')}</ul></section>`
   )
@@ -141,7 +145,7 @@ const homeWork = `<div class="work-carousel" data-carousel>
 <ul class="gallery work-track" tabindex="0" aria-label="Our work, swipe sideways to see more photos">${homeWorkFiles
   .map((f) => gallery.find((g) => g.f === f))
   .map(
-    (i) => `<li><a class="gallery-link" href="/img/${i.f}.webp" data-caption="${esc(i.cap)}"><img src="/img/${i.f}.webp" alt="${altFor(i)}" srcset="/img/${i.f}-480.webp 480w, /img/${i.f}.webp 800w" sizes="(min-width: 800px) 33vw, 50vw" width="800" height="800" loading="lazy"><span class="gallery-cap">${esc(i.cap)}</span></a></li>`
+    (i) => `<li><a class="gallery-link" href="/img/${i.f}.webp" data-caption="${esc(i.cap)}"><img src="/img/${i.f}.webp" alt="${altFor(i)}" srcset="/img/${i.f}-480.webp 480w, /img/${i.f}.webp 800w" sizes="(min-width: 900px) 640px, 90vw" ${wh(i.f)} loading="lazy"><span class="gallery-cap">${esc(i.cap)}</span></a></li>`
   )
   .join('')}</ul>
 <div class="work-nav" hidden>
@@ -191,11 +195,11 @@ const reviewsFull = `<section class="section reviews-section" id="reviews" aria-
 const howItWorks = `<section class="section how" aria-labelledby="how-h">
   <div class="wrap">
     <h2 id="how-h">How It Works</h2>
-    <ul class="how-list">
-      <li>Ring us or come in</li>
-      <li>Tell us what you need</li>
-      <li>We help you choose the finish</li>
-    </ul>
+    <ol class="steps">
+      <li><h3>Ring us or come in</h3></li>
+      <li><h3>Tell us what you need</h3></li>
+      <li><h3>We help you choose the finish</h3></li>
+    </ol>
   </div>
 </section>`;
 const visitBlock = `<section class="section visit">

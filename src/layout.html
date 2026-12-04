@@ -36,8 +36,7 @@
     <a class="brand" href="/"><img src="/img/van-logo.webp" srcset="/img/van-logo-580.webp 580w, /img/van-logo.webp 850w" sizes="(max-width: 720px) 230px, 290px" alt="{{tradingName}}, {{descriptor}}" width="850" height="168"></a>
     <nav id="site-nav" class="nav-panel" aria-label="Main"><ul class="nav">{{nav}}</ul><div class="menu-actions"><a class="btn" href="{{phoneTel}}">{{phoneText}}</a><a class="btn btn-quiet" href="/contact/">Contact Us</a></div></nav>
     <div class="header-cta">
-      <span class="header-phone">{{headerPhone}}</span>
-      <a class="btn" href="/contact/">Contact Us</a>
+      <a class="btn" href="{{phoneTel}}" aria-label="Call us on {{phoneText}}"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>{{phoneText}}</a>
     </div>
     <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
   </div>
