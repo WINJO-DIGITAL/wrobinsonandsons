@@ -397,7 +397,7 @@ main a:not(.btn):not(.gallery-link):not(.map-open):not(.svc-grid a):not(.more-li
 .site-footer p { margin-bottom: .6em; }
 .site-footer .hours { max-width: none; }
 .site-footer .hours th, .site-footer .hours td { padding: 3px 0; }
-.site-footer .hours th { padding-right: 16px; white-space: nowrap; }
+.site-footer .hours th { padding-right: 16px; }
 .footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; border-top: 1px solid rgb(255 255 255 / .22); margin-top: var(--s-4); padding-top: var(--s-2); font-size: .92rem; }
 .footer-base p { margin: 0; }
 .stamp { display: flex; align-items: center; gap: 8px; color: #d4cec5; }
