@@ -335,16 +335,18 @@ address { font-style: normal; margin-bottom: 1em; }
 .how-d { margin: 4px 0 0; color: var(--ink-soft); }
 .hero-phone .call { display: inline-block; padding: 8px 0 6px; min-height: 44px; }
 
-/* Home "What We Do": plain list with a line icon per service. Each row is a full-width tap target. */
-.svc-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); max-width: 760px; }
-.svc-list li { border-bottom: 1px solid var(--line); }
-.svc-list a { display: flex; align-items: center; gap: 16px; min-height: 60px; padding: 12px 6px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 1.05rem; }
-.svc-list a:hover span:not(.svc-arr) { color: var(--burgundy); }
-.svc-ico { flex: none; width: 28px; height: 28px; fill: none; stroke: var(--burgundy); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.svc-arr { margin-left: auto; color: var(--gold); font-size: 1.3rem; line-height: 1; }
-.svc-list a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-.svc-group { margin: 0 0 22px; }
-.svc-group h3 { margin: 0 0 4px; padding-left: 6px; font: 700 .78rem var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--burgundy); }
+/* Home "What We Do": full-width burgundy bars, one per service, each with a gold line icon and a gold arrow. */
+.svc-list { list-style: none; margin: 0; padding: 0; max-width: 760px; display: grid; gap: 10px; }
+.svc-list li { margin: 0; }
+.svc-list a { display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 14px 14px 14px 16px; border-radius: 14px; background: var(--burgundy); color: #fff; text-decoration: none; font-family: var(--sans); font-weight: 700; font-size: 1.05rem; line-height: 1.25; box-shadow: 0 3px 0 #4a0713; transition: background .2s, transform .2s; }
+.svc-list a:hover { background: #8e1428; }
+.svc-list a:active { transform: translateY(1px); }
+.svc-ico { flex: none; width: 36px; height: 36px; fill: none; stroke: #f0d9a0; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.svc-list a span:not(.svc-arr) { flex: 1; min-width: 0; }
+.svc-arr { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--gold); color: #3a0410; font-size: 1.5rem; line-height: 1; margin-left: auto; }
+.svc-list a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.svc-group { margin: 0 0 26px; }
+.svc-group h3 { margin: 0 0 10px; padding-left: 2px; font: 700 .78rem var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--burgundy); }
 @media (min-width: 800px) {
   .svc-groups { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 40px; }
   .svc-list { max-width: none; }
