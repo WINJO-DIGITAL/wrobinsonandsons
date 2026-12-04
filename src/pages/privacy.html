@@ -15,19 +15,20 @@ index: no
     <p>W. Robinson &amp; Son, {{addressLine}}, is responsible for any details you give us. You can reach us on {{phone}}.</p>
 
     <h2>What We Collect</h2>
-    <p>This website does not ask you for personal details. If you ring or visit us, we keep the name, contact number and job details you give us so we can arrange a quote or the work.</p>
+    {{#if phoneOnlyFlag}}<p>This website does not ask you for personal details. If you ring or visit us, we keep the name, contact number and job details you give us so we can arrange a quote or the work.</p>{{/if}}{{#if hasForm}}<p>If you use the enquiry form, we collect your name, phone number and or email address, what you need doing, any message you write and any photos you attach. If you ring or visit us, we keep the name, contact number and job details you give us so we can arrange a quote or the work.</p>{{/if}}
 
     <h2>Why We Use It</h2>
     <p>We use these details only to reply to you and to do the work you ask for. We do not use your details for marketing.</p>
 
     <h2>Who Else Sees It</h2>
-    <p><strong>Vercel</strong> hosts this website.</p>
+    <p><strong>Vercel</strong> hosts this website.</p>{{#if hasForm}}
+    <p><strong>Resend</strong> delivers enquiries from the form to us by email, and sends you a confirmation if you gave an email address. <strong>Cloudflare Turnstile</strong> checks that the form is being used by a person and not a robot.</p>{{/if}}
 
     <h2>How Long We Keep It</h2>
-    <p>We keep your details for as long as we need them to deal with your enquiry or job.</p>
+    <p>{{#if hasForm}}We keep your details for {{retention}}.{{/if}}{{#if phoneOnlyFlag}}We keep your details for as long as we need them to deal with your enquiry or job.{{/if}}</p>
 
     <h2>Your Rights</h2>
-    <p>You can ask us to show you what we hold, correct it, or delete it, by phoning us. If you are unhappy with how we have used your details, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk</a>.</p>
+    <p>You can ask us to show you what we hold, correct it, or delete it, by phoning us{{#if hasForm}} or emailing {{email}}{{/if}}. If you are unhappy with how we have used your details, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk</a>.</p>
 
     <h2>Cookies</h2>
     <p>This website does not set advertising or tracking cookies, and has no analytics. The map on the home and contact pages is provided by Google Maps, which may set its own cookies when the map loads. You can use the "Open in Google Maps" link instead.</p>

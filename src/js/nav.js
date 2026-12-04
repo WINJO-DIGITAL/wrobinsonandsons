@@ -1,4 +1,4 @@
-// Mobile menu: a "Menu" button in the top right opens the page links as a dropdown.
+// Mobile menu: a "Menu" button in the top right opens the page links full screen.
 // On wide screens the links always show in the header. Without JavaScript the links stay visible.
 (() => {
   const btn = document.querySelector('.menu-toggle');
@@ -23,6 +23,8 @@
   mobile.addEventListener('change', sync);
 
   btn.addEventListener('click', () => setOpen(!isOpen()));
+  const close = document.querySelector('.menu-close');
+  if (close) close.addEventListener('click', () => setOpen(false, { returnFocus: true }));
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && isOpen()) setOpen(false, { returnFocus: true });
