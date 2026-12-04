@@ -70,14 +70,14 @@ const hoursText = cfg.hours.map((h) => `${h.days}: ${h.closed ? 'closed' : `${to
 
 // Frequently asked questions: answers use only what the site already states. Nothing here promises prices, timescales, guarantees or home visits.
 const faqs = [
-  { q: 'How much does re-upholstery cost?', a: 'Every job is different, so we quote for each one. We look at the frame, springs and cushions, then agree the work and the price in writing before any work starts. Ring us or call in and tell us what you have.' },
-  { q: 'Is it worth re-upholstering a sofa or chair?', a: 'Often, when the frame is sound. Re-covering keeps a well-made piece and renews the covering, padding and springs. We check the frame first and tell you if it is not worth the work.' },
-  { q: 'What can you re-cover?', a: 'Sofas, three-piece suites, armchairs, fireside chairs, dining chairs, stools, headboards and antique chairs.' },
-  { q: 'Can I see fabrics and leathers before I decide?', a: 'Yes. Come into our showroom on Plungington Road to see samples in person, or read our Fabric and Leather Guide first to narrow down the choice.' },
-  { q: 'Can you repair a torn or worn leather sofa?', a: 'Tears, scuffs, cracks and worn areas on leather can be repaired and colour-matched. If the cushion or frame has failed, re-upholstery may suit it better, and we will tell you when we assess it.' },
-  { q: 'My cushions have lost their shape. Can you replace the foam?', a: 'Yes. We supply new foam cushion interiors, and we can re-spring seats that have sagged.' },
-  { q: 'Do you deliver?', a: 'Yes. Call us to arrange a delivery.' },
-  { q: 'Where are you and when are you open?', a: `We are at ${addressLine}. We are open ${hoursText}.` }
+  { q: 'How Much Does Re-Upholstery Cost?', a: 'Every job is different, so we quote for each one. We look at the frame, springs and cushions, then agree the work and the price in writing before any work starts. Ring us or call in and tell us what you have.' },
+  { q: 'Is It Worth Re-Upholstering a Sofa or Chair?', a: 'Often, when the frame is sound. Re-covering keeps a well-made piece and renews the covering, padding and springs. We check the frame first and tell you if it is not worth the work.' },
+  { q: 'What Can You Re-Cover?', a: 'Sofas, three-piece suites, armchairs, fireside chairs, dining chairs, stools, headboards and antique chairs.' },
+  { q: 'Can I See Fabrics and Leathers Before I Decide?', a: 'Yes. Come into our showroom on Plungington Road to see samples in person, or read our Fabric and Leather Guide first to narrow down the choice.' },
+  { q: 'Can You Repair a Torn or Worn Leather Sofa?', a: 'Tears, scuffs, cracks and worn areas on leather can be repaired and colour-matched. If the cushion or frame has failed, re-upholstery may suit it better, and we will tell you when we assess it.' },
+  { q: 'My Cushions Have Lost Their Shape. Can You Replace the Foam?', a: 'Yes. We supply new foam cushion interiors, and we can re-spring seats that have sagged.' },
+  { q: 'Do You Deliver?', a: 'Yes. Call us to arrange a delivery.' },
+  { q: 'Where Are You and When Are You Open?', a: `We are at ${addressLine}. We are open ${hoursText}.` }
 ];
 const faqHtml = faqs.map((f) => `<div class="faq-item"><h2>${esc(f.q)}</h2><p>${esc(f.a)}</p></div>`).join('\n');
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
@@ -106,8 +106,8 @@ const svcIcon = {
 // Home "What We Do" is grouped by the kind of job, so people can find their piece quickly.
 const svcGroups = [
   { title: 'Upholstery', ids: ['re-upholstery', 'suites', 'chairs'] },
-  { title: 'Repair and restoration', ids: ['repairs', 'leather-repairs', 'antiques', 'foam'] },
-  { title: 'Furniture and carpets', ids: ['furniture'] }
+  { title: 'Repair and Restoration', ids: ['repairs', 'leather-repairs', 'antiques', 'foam'] },
+  { title: 'Furniture and Carpets', ids: ['furniture'] }
 ];
 const svcItem = (s) => `<li><a href="${s.page || `/services/#${s.id}`}"><svg class="svc-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${svcIcon[s.id] || ''}</svg><span>${esc(s.title)}</span><span class="svc-arr" aria-hidden="true">›</span></a></li>`;
 const servicesHome = `<div class="svc-groups">${svcGroups
@@ -262,9 +262,9 @@ const reviewsFull = `<section class="section reviews-section" id="reviews" aria-
 </section>`;
 
 const howSteps = [
-  { t: 'Ring us or come in', d: `Call ${cfg.phone}, or call in during opening hours.` },
-  { t: 'Tell us what you need', d: 'Describe the piece, or bring a photo.' },
-  { t: 'We help you choose the finish', d: 'Look at fabrics and leathers in our showroom.' }
+  { t: 'Ring Us or Come In', d: `Call ${cfg.phone}, or call in during opening hours.` },
+  { t: 'Tell Us What You Need', d: 'Describe the piece, or bring a photo.' },
+  { t: 'We Help You Choose the Finish', d: 'Look at fabrics and leathers in our showroom.' }
 ];
 const howItWorks = `<section class="section how" aria-labelledby="how-h">
   <div class="wrap">
