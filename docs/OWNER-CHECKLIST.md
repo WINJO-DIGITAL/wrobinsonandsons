@@ -1,5 +1,7 @@
 # W. Robinson & Son: what the owner can do to lift the site
 
+> Start with `docs/OWNER-CONFIRMATIONS.md`: a one-page sheet of the facts that need a yes or no before launch.
+
 Each item below is something only the owner can supply or set up. Nothing here has been guessed.
 
 1. **A proper web address (domain).** At the moment the site is on a vercel.app address, so it does not show up for local searches. Buy a domain (for example the business name), then tell us and it is connected in minutes. Then set `siteUrl` in `site.config.json`.

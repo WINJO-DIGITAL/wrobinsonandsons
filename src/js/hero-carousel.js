@@ -40,7 +40,6 @@
     playing = on;
     if (toggle) {
       toggle.setAttribute('aria-pressed', on ? 'false' : 'true');
-      toggle.textContent = on ? 'Pause' : 'Play';
       toggle.setAttribute('aria-label', on ? 'Pause the photos' : 'Play the photos');
     }
     schedule();

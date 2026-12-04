@@ -245,7 +245,7 @@ const reviewsStrip = `<section class="section reviews-section reviews-strip" ari
     <p class="more-link"><a href="/about/#reviews">Read more of what customers say</a></p>
   </div>
 </section>`;
-const reviewsHome = `<section class="section reviews-section" aria-labelledby="rev-h">
+const reviewsHome = `<section class="section reviews-section reviews-home" aria-labelledby="rev-h">
   <div class="wrap">
     <h2 id="rev-h">What Our Customers Say</h2>
     <div class="review-grid">${reviewItems.slice(0, 3).map(reviewCard).join('')}</div>
